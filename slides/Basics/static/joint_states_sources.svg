@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Montserrat, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0D355F"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C2232B"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #E8EEF5; stroke: #0D355F; stroke-width: 1.5; }
+    .ext { fill: #F4F4F4; stroke: #777; stroke-width: 1.2; }
+    .grp { fill: #FFFFFF; stroke: #0D355F; stroke-width: 1.3; stroke-dasharray: 6 4; }
+    .topic { fill: #FFFFFF; stroke: #0D355F; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .tc { font-size: 12.5px; font-weight: bold; fill: #0D355F; text-anchor: middle; }
+    .sc { font-size: 10.5px; fill: #333; text-anchor: middle; }
+    .t { font-size: 11.5px; font-weight: bold; fill: #0D355F; }
+    .code { font-family: 'Source Code Pro', monospace; font-size: 12px; fill: #C2232B; text-anchor: middle; }
+    .lr { font-size: 10.5px; fill: #C2232B; }
+    .leg { font-size: 10.5px; fill: #333; }
+    .ln { stroke: #0D355F; stroke-width: 1.4; fill: none; }
+    .cmd { stroke: #C2232B; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
+  </style>
+
+  <!-- source 1: sliders -->
+  <rect x="300" y="15" width="200" height="54" rx="6" class="ext"/>
+  <text x="400" y="38" class="tc">joint_state_publisher_gui</text>
+  <text x="400" y="56" class="sc">sliders: no hardware, nothing moves</text>
+
+  <!-- source 2: bringup with ros2_control -->
+  <rect x="10" y="95" width="500" height="195" rx="8" class="grp"/>
+  <text x="22" y="114" class="t">robot bringup: ros2_control</text>
+
+  <rect x="25" y="175" width="120" height="60" rx="6" class="ext"/>
+  <text x="85" y="200" class="tc">robot</text>
+  <text x="85" y="218" class="sc">mock or real</text>
+  <text x="85" y="232" class="sc">(teach pendant)</text>
+
+  <rect x="170" y="175" width="120" height="60" rx="6" class="box"/>
+  <text x="230" y="200" class="tc">hardware</text>
+  <text x="230" y="217" class="tc">interface</text>
+
+  <rect x="315" y="125" width="180" height="150" rx="6" fill="#FDF6E3" stroke="#0D355F" stroke-width="1.5"/>
+  <text x="405" y="143" class="sc">controller manager</text>
+  <rect x="328" y="152" width="154" height="40" rx="5" class="box"/>
+  <text x="405" y="177" class="tc">joint_state_broadcaster</text>
+  <rect x="328" y="215" width="154" height="40" rx="5" class="box"/>
+  <text x="405" y="240" class="tc">trajectory controller</text>
+
+  <!-- state path -->
+  <line x1="145" y1="196" x2="168" y2="196" class="ln" marker-end="url(#a)"/>
+  <line x1="290" y1="190" x2="326" y2="175" class="ln" marker-end="url(#a)"/>
+  <line x1="482" y1="172" x2="568" y2="122" class="ln" marker-end="url(#a)"/>
+  <line x1="500" y1="45" x2="568" y2="95" class="ln" marker-end="url(#a)"/>
+
+  <rect x="570" y="85" width="130" height="44" rx="14" class="topic"/>
+  <text x="635" y="112" class="code">/joint_states</text>
+  <line x1="700" y1="107" x2="738" y2="107" class="ln" marker-end="url(#a)"/>
+  <rect x="740" y="82" width="140" height="50" rx="6" class="box"/>
+  <text x="810" y="104" class="tc">robot_state_</text>
+  <text x="810" y="121" class="tc">publisher</text>
+  <line x1="880" y1="107" x2="908" y2="107" class="ln" marker-end="url(#a)"/>
+  <rect x="910" y="85" width="80" height="44" rx="14" class="topic"/>
+  <text x="950" y="112" class="code">/tf</text>
+  <text x="810" y="160" class="sc">+ the URDF → link poses → RViz</text>
+
+  <!-- command path -->
+  <rect x="745" y="205" width="245" height="60" rx="6" class="ext"/>
+  <text x="867" y="224" class="tc">Command senders</text>
+  <text x="867" y="241" class="sc">MoveIt, rqt_joint_trajectory_controller,</text>
+  <text x="867" y="255" class="sc">your node</text>
+  <line x1="745" y1="235" x2="484" y2="235" class="cmd" marker-end="url(#r)"/>
+  <text x="627" y="227" class="lr" text-anchor="middle">follow_joint_trajectory (action)</text>
+
+  <!-- legend -->
+  <line x1="570" y1="275" x2="610" y2="275" class="ln"/>
+  <text x="618" y="279" class="leg">joint states (measured)</text>
+  <line x1="770" y1="275" x2="810" y2="275" class="cmd"/>
+  <text x="818" y="279" class="leg">commands</text>
+  <line x1="328" y1="245" x2="292" y2="222" class="cmd" marker-end="url(#r)"/>
+  <line x1="170" y1="222" x2="147" y2="222" class="cmd" marker-end="url(#r)"/>
+</svg>

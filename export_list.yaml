@@ -9,6 +9,7 @@ export:
       4: slides/Basics/source/Extended_Concepts.html
       5: slides/Basics/source/TF.html
       6: slides/Basics/source/URDF.html
+      7: slides/Basics/source/ros2_control.html
 
   - Theme: Navigation
     slides:

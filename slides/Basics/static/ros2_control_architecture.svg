@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Montserrat, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0D355F"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #E8EEF5; stroke: #0D355F; stroke-width: 1.5; }
+    .off { fill: #F4F4F4; stroke: #999; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .ext { fill: #F4F4F4; stroke: #777; stroke-width: 1.2; }
+    .itf { fill: #FFFFFF; stroke: #0D355F; stroke-width: 1.3; }
+    .topic { font-family: 'Source Code Pro', monospace; font-size: 10.5px; fill: #C2232B; text-anchor: middle; }
+    .tc { font-size: 12px; font-weight: bold; fill: #0D355F; text-anchor: middle; }
+    .tg { font-size: 12px; font-weight: bold; fill: #888; text-anchor: middle; }
+    .sc { font-size: 10.5px; fill: #333; text-anchor: middle; }
+    .s { font-size: 10.5px; fill: #333; }
+    .code { font-family: 'Source Code Pro', monospace; font-size: 10.5px; fill: #0D355F; }
+    .t { font-size: 12px; font-weight: bold; fill: #0D355F; }
+    .ln { stroke: #0D355F; stroke-width: 1.3; fill: none; }
+    .lg { stroke: #999; stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- ROS interfaces: published (up) or received (down) -->
+  <text x="130" y="20" class="topic">.../wrench</text>
+  <text x="370" y="20" class="topic">/joint_states</text>
+  <text x="610" y="20" class="topic">follow_joint_trajectory</text>
+  <text x="850" y="20" class="topic">.../commands</text>
+  <line x1="130" y1="58" x2="130" y2="28" class="ln" marker-end="url(#a)"/>
+  <line x1="370" y1="58" x2="370" y2="28" class="ln" marker-end="url(#a)"/>
+  <line x1="610" y1="28" x2="610" y2="58" class="ln" marker-end="url(#a)"/>
+  <line x1="850" y1="28" x2="850" y2="58" class="lg" marker-end="url(#a)"/>
+
+  <!-- controller manager -->
+  <rect x="10" y="40" width="980" height="200" rx="8" fill="#FDF6E3" stroke="#0D355F" stroke-width="2"/>
+  <text x="975" y="232" class="t" text-anchor="end">controller manager: read → update → write, e.g. 500 Hz</text>
+
+  <rect x="40" y="60" width="180" height="46" rx="6" class="box"/>
+  <text x="130" y="81" class="tc">force_torque_sensor_</text>
+  <text x="130" y="97" class="tc">broadcaster</text>
+  <rect x="280" y="60" width="180" height="46" rx="6" class="box"/>
+  <text x="370" y="81" class="tc">joint_state_broadcaster</text>
+  <text x="370" y="97" class="sc">reads all joint states</text>
+  <rect x="520" y="60" width="180" height="46" rx="6" class="box"/>
+  <text x="610" y="81" class="tc">joint_trajectory_controller</text>
+  <text x="610" y="97" class="sc">active: claims joint/position</text>
+  <rect x="760" y="60" width="180" height="46" rx="6" class="off"/>
+  <text x="850" y="81" class="tg">forward_position_controller</text>
+  <text x="850" y="97" class="sc">inactive: claims nothing</text>
+
+  <!-- interfaces -->
+  <rect x="40" y="140" width="420" height="68" rx="6" class="itf"/>
+  <text x="52" y="158" class="t">state interfaces (read by any number of controllers)</text>
+  <text x="52" y="178" class="code">ft_sensor/force.x ... ft_sensor/torque.z</text>
+  <text x="52" y="196" class="code">joint1/position  joint1/velocity  joint1/effort ...</text>
+  <rect x="520" y="140" width="420" height="68" rx="6" class="itf"/>
+  <text x="532" y="158" class="t">command interfaces (one active controller each)</text>
+  <text x="532" y="178" class="code">joint1/position  joint2/position ...</text>
+  <text x="532" y="196" class="code">gripper/position</text>
+
+  <!-- controllers <-> interfaces -->
+  <line x1="130" y1="140" x2="130" y2="108" class="ln" marker-end="url(#a)"/>
+  <line x1="370" y1="140" x2="370" y2="108" class="ln" marker-end="url(#a)"/>
+  <line x1="440" y1="140" x2="545" y2="108" class="ln" marker-end="url(#a)"/>
+  <line x1="640" y1="108" x2="640" y2="138" class="ln" marker-end="url(#a)"/>
+  <line x1="850" y1="108" x2="850" y2="140" class="lg"/>
+
+  <!-- hardware -->
+  <rect x="40" y="275" width="280" height="70" rx="6" class="ext"/>
+  <text x="180" y="298" class="tc">Sensor: force/torque sensor</text>
+  <text x="180" y="316" class="sc">state interfaces only</text>
+  <rect x="360" y="275" width="280" height="70" rx="6" class="ext"/>
+  <text x="500" y="298" class="tc">System: robot arm</text>
+  <text x="500" y="316" class="sc">several joints, one plugin:</text>
+  <text x="500" y="332" class="sc">the vendor's driver, or a mock</text>
+  <rect x="680" y="275" width="280" height="70" rx="6" class="ext"/>
+  <text x="820" y="298" class="tc">Actuator: gripper</text>
+  <text x="820" y="316" class="sc">one joint</text>
+
+  <!-- hardware <-> interfaces -->
+  <line x1="180" y1="275" x2="180" y2="211" class="ln" marker-end="url(#a)"/>
+  <text x="188" y="250" class="s">read()</text>
+  <line x1="420" y1="275" x2="420" y2="211" class="ln" marker-end="url(#a)"/>
+  <text x="428" y="250" class="s">read()</text>
+  <line x1="580" y1="210" x2="580" y2="273" class="ln" marker-end="url(#a)"/>
+  <text x="588" y="250" class="s">write()</text>
+  <line x1="820" y1="210" x2="820" y2="273" class="ln" marker-end="url(#a)"/>
+  <text x="828" y="250" class="s">write()</text>
+</svg>
