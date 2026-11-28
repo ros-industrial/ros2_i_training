@@ -55,6 +55,12 @@ h4{
   font-weight: 600;
   color: #C2232B; }
 
+/* Inline code in a heading has the size of the heading */
+h1 .remark-inline-code, h2 .remark-inline-code,
+h3 .remark-inline-code, h4 .remark-inline-code {
+  font-size: inherit;
+}
+
 .cols {
   display: flex;
 }

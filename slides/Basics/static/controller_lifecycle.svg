@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 170" font-family="Montserrat, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0D355F"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #E8EEF5; stroke: #0D355F; stroke-width: 1.5; }
+    .act { fill: #FDF6E3; stroke: #C2232B; stroke-width: 2; }
+    .tc { font-size: 13px; font-weight: bold; fill: #0D355F; text-anchor: middle; }
+    .sc { font-size: 10.5px; fill: #333; text-anchor: middle; }
+    .code { font-family: 'Source Code Pro', monospace; font-size: 10.5px; fill: #C2232B; text-anchor: middle; }
+    .ln { stroke: #0D355F; stroke-width: 1.4; fill: none; }
+  </style>
+  <rect x="10" y="55" width="150" height="50" rx="25" class="box"/>
+  <text x="85" y="78" class="tc">unconfigured</text>
+  <text x="85" y="94" class="sc">loaded</text>
+  <rect x="235" y="55" width="150" height="50" rx="25" class="box"/>
+  <text x="310" y="78" class="tc">inactive</text>
+  <text x="310" y="94" class="sc">configured, claims nothing</text>
+  <rect x="460" y="55" width="150" height="50" rx="25" class="act"/>
+  <text x="535" y="78" class="tc">active</text>
+  <text x="535" y="94" class="sc">claims its interfaces</text>
+
+  <line x1="160" y1="72" x2="233" y2="72" class="ln" marker-end="url(#a)"/>
+  <text x="197" y="35" class="code">load_controller</text>
+  <text x="197" y="49" class="code">--set-state inactive</text>
+  <line x1="385" y1="72" x2="458" y2="72" class="ln" marker-end="url(#a)"/>
+  <text x="422" y="35" class="code">set_controller_state</text>
+  <text x="422" y="49" class="code">... active</text>
+  <line x1="458" y1="90" x2="387" y2="90" class="ln" marker-end="url(#a)"/>
+  <text x="422" y="125" class="code">... inactive</text>
+  <line x1="233" y1="90" x2="162" y2="90" class="ln" marker-end="url(#a)"/>
+  <text x="197" y="125" class="code">cleanup_controller</text>
+  <text x="310" y="160" class="sc">switch_controllers: deactivate one controller and activate another in one step</text>
+</svg>
