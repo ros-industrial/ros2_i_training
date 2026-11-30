@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Docker and ROS 2</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="../../common/css/rostraining_slides.css">
+  </head>
+<body>
+<textarea id="source">
+
+layout: true
+<div class="header"><img src="../../common/logo/ros_industrial_logo.png" alt="ROS-Industrial" style="background-color:transparent"/></div>
+<div class="footer"><img src="https://www.ipa.fraunhofer.de/content/dam/ipa/ipa.svg" /><p>&copy; Fraunhofer IPA</p></div>
+<div class="triangle"></div>
+
+---
+class: center, middle
+name: main_title
+
+# DOCKER AND ROS 2
+
+### Containers for ROS applications
+
+After this session you can choose a ROS image, write a Dockerfile, and start ROS nodes
+with Docker Compose.
+
+---
+
+## What is Docker?
+
+<img src="../static/docker_containers.svg" alt="Three containers (camera driver with ROS 2 Jazzy, robot bringup, an older tool with ROS 2 Humble) run on the Docker Engine and share the Linux kernel of the host; they communicate over ROS 2 topics with each other and with the host" style="width:900px" class="image-center"/>
+
+- **Image:** a read-only file system with everything a program needs: Ubuntu files, ROS, your packages.
+  Built once, the same on every computer
+- **Container:** a running image, with its own files and processes. It shares the kernel of the host: no virtual machine, no slowdown
+- **Why with ROS:** ROS 2 Jazzy on any Linux host, the same setup for every attendee and robot PC,
+  one driver per container with its own dependencies
+- Changes inside a container are lost with it: what must stay goes into the **image** (Dockerfile) or into a **mounted folder**
+
+---
+
+## Images and registries
+
+An image name: `[registry/][namespace/]name:tag`
+
+| Name | Registry | |
+| --- | --- | --- |
+| `ros:jazzy` | Docker Hub (the default): `docker.io/library/ros:jazzy` | Docker Official Image |
+| `osrf/ros:jazzy-desktop` | Docker Hub, namespace `osrf` | |
+| `ghcr.io/ros-industrial-session-common/realsense_docker:jazzy` | GitHub Container Registry | built by GitHub Actions |
+
+- A **registry** stores images: Docker Hub, `ghcr.io` (GitHub), GitLab, or a company registry
+- **Pull** an image: `docker pull ros:jazzy`, or **build** it on your computer: `docker build -t realsense_docker:jazzy .`
+- A locally built image stays on your computer, until you `docker push` it to a registry
+- A tag is only a name: `docker tag` gives an image a second name. `docker images` lists your images
+
+---
+class: dense
+
+## ROS images from OSRF
+
+<img src="../static/docker_ros_images.svg" alt="ubuntu:noble, then ros:jazzy-ros-core, then ros:jazzy-ros-base; perception, simulation and desktop build on ros-base; desktop-full builds on desktop; your own image builds on one of them" style="width:900px" class="image-center"/>
+
+| Image | Adds | Download |
+| --- | --- | --- |
+| `ros:jazzy-ros-core` | Ubuntu 24.04 + `rclcpp`, `rclpy`, `ros2` CLI, launch, common interfaces | 165 MB |
+| `ros:jazzy-ros-base` | tf2, rosbag2, URDF, `robot_state_publisher`, **colcon, rosdep, vcstool, compiler, git** | 303 MB |
+| `ros:jazzy-perception` | image pipeline and transport plugins, OpenCV, PCL, laser filters | 1.1 GB |
+| `osrf/ros:jazzy-simulation` | Gazebo (`ros_gz`) | 0.7 GB |
+| `osrf/ros:jazzy-desktop` | RViz, rqt, turtlesim, demos and examples | 1.3 GB |
+| `osrf/ros:jazzy-desktop-full` | desktop + perception + simulation | 1.4 GB |
+
+- Maintained by OSRF ([osrf/docker_images](https://github.com/osrf/docker_images)). The content is the ROS 2
+  [variants](https://github.com/ros2/variants/tree/jazzy). Same names for every distribution: `ros:humble`, `ros:kilted-perception`, ...
+- Inside: you are **root**, the user `ubuntu` (UID 1000) exists, and the entrypoint sources `/opt/ros/jazzy/setup.bash`
+- Download sizes are compressed (amd64): on disk, an image is about three times bigger
+
+---
+class: dense
+
+## Writing a Dockerfile
+
+.cols[
+.fifty[
+```dockerfile
+ARG ROS_DISTRO=jazzy
+# Start from a ROS image
+FROM ros:${ROS_DISTRO}-perception
+ARG ROS_DISTRO
+ARG USER_ID=1001
+
+# Packages: one RUN is one layer,
+# remove the apt lists to keep it small
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       ros-${ROS_DISTRO}-realsense2-camera \
+       ros-${ROS_DISTRO}-rviz2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# A user for your files: no root, no sudo
+RUN useradd --uid ${USER_ID} --create-home ros
+USER ros
+WORKDIR /home/ros
+CMD ["bash"]
+```
+Shortened from [realsense_docker](https://github.com/ROS-Industrial-Session-Common/realsense_docker/blob/main/Dockerfile)
+]
+.fifty[
+- `FROM`: the base image
+- `RUN`: a command at build time: `apt-get install ros-jazzy-<package>`, or `rosdep install` for a workspace
+- `COPY`: files of the folder into the image
+- `ARG`: a build parameter, e.g. `--build-arg USER_ID=$(id -u)`. `ENV`: a variable in the container
+- `USER`, `WORKDIR`, `CMD`: who, where, and what runs at start
+- Every instruction is a **layer**, and is cached: put what changes often at the end
+- UID 1000 is taken by `ubuntu` in the Ubuntu 24.04 images: use that user, or another UID
+
+```bash
+docker build -t realsense_docker:jazzy .
+docker run --rm -it realsense_docker:jazzy
+```
+]
+]
+
+---
+class: dense, small-code
+
+## Running ROS in a container
+
+```bash
+docker run --rm -it \
+  --network host --ipc host \
+  -e ROS_DOMAIN_ID=$ROS_DOMAIN_ID \
+  --user $(id -u):$(id -g) \
+  -v ~/ros2_ws:/ros2_ws \
+  --device /dev/video0 \
+  -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
+  ros:jazzy bash
+```
+
+| Option | Why |
+| --- | --- |
+| `--network host` | Uses the host's network, so other computers see the nodes. Without it, only containers on the same computer do |
+| `--ipc host` | Needed with `--network host`: Fast DDS then sends data through shared memory. Without it, `ros2 topic list` shows the topics, but no data arrives |
+| `-e ROS_DOMAIN_ID` | The container does not inherit your shell's variables |
+| `--user` | Files in mounted folders belong to you, not to root. A UID that the image does not know gets `HOME=/`: ROS cannot write its logs (create the user in the Dockerfile, or set `ROS_HOME`) |
+| `-v` | Mounts a folder: your workspace, configuration. Everything else is lost with `--rm` |
+| `--device` | A camera or serial port. USB devices that are plugged in later (RealSense): `/dev` mounted and device rules, see `realsense_docker` |
+| `DISPLAY`, X11 socket | GUI (RViz). Once on the host: `xhost +local:docker` |
+
+---
+class: dense
+
+## Docker Compose
+
+.cols[
+.fifty[
+```yaml
+services:
+  realsense_1:
+    image: realsense_docker:jazzy
+    build: .        # the Dockerfile of this folder
+    network_mode: host
+    ipc: host
+    user: "${ROS_USER_ID}:${ROS_GROUP_ID}"
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+      DISPLAY: ${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /dev:/dev
+    command: >
+      ros2 launch realsense2_camera rs_launch.py
+      serial_no:=${REALSENSE_1_SERIAL}
+```
+Shortened from [realsense_docker](https://github.com/ROS-Industrial-Session-Common/realsense_docker/blob/main/compose.yaml)
+]
+.fifty[
+- **Docker Compose** is a tool included in Docker (`docker compose ...`). It builds, starts and stops
+  several containers together, described in one file: `compose.yaml`
+- Each **service** is one container: its image (or how to build it), its `docker run` options, and its command
+- No more long `docker run` commands: the options are written once, in a file you keep in git with the Dockerfile
+- One service per driver or node: `docker compose up` starts them all
+- `${VAR}` comes from your shell or from a `.env` file next to `compose.yaml`
+
+```bash
+docker compose build              # build the image
+docker compose up                 # start all services
+docker compose up realsense_1     # start one service
+docker compose up -d              # in the background
+docker compose logs -f
+docker compose exec realsense_1 bash
+docker compose down               # stop and remove
+```
+]
+]
+
+---
+
+## Hands-on
+
+Start cameras in containers with [realsense_docker](https://github.com/ROS-Industrial-Session-Common/realsense_docker):
+
+- Explore a ROS image: user, packages, entrypoint
+- Network and shared memory: why `--network host` needs `--ipc host`
+- Files in mounted folders: `--user`
+- Read a real Dockerfile, pull or build the image
+- Start a camera with Docker Compose and look at its topics on the host
+- Add a dependency to the Dockerfile and rebuild
+- Change `compose.yaml`: a parameter, a new service
+
+.note[Exercise: [ROS 2 and Docker](../../../_source/basics/ROS2-Docker.html) (workshop: ROS 2 Basics) ·
+Docker commands: [Docker basics](../../../_source/getting_started/docker.html) (workshop: Getting Started)]
+
+</textarea>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js">
+</script>
+<script>
+  var slideshow = remark.create({ratio: "16:9"});
+</script>
+</body>
+</html>
