@@ -130,4 +130,6 @@ docker ps -a
 
 Tutorial material: https://github.com/ipa-may/docker_ros2_tutorial
 
+Hands-on with ROS images, Dockerfiles and Docker Compose: [ROS 2 and Docker](../basics/ROS2-Docker.md).
+
 
