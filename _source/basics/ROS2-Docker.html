@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROS 2 and Docker &mdash; ROS2 workshop  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ROS 2 Jazzy CLI cheat sheet" href="ROS2-Basics-CheatSheet.html" />
+    <link rel="prev" title="ROS 2 Logging" href="ROS2-Logging.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS2 workshop
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">1. Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2. ROS 2 Basics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ROS2-CLI.html">2.1 ROS 2 CLI and Turtlesim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-RQt.html">2.2 rqt and rqt_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Bags-PlotJuggler.html">2.3 ROS 2 bags and PlotJuggler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Filesystem.html">2.4 File system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Simple-Publisher-Subscriber.html">2.5 Publisher and Subscriber in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Simple-Service.html">2.6 Service in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-TF2.html">2.7 TF2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Launch-Files.html">2.8 Launch files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-VSCode-Python-Debugger.html">2.9 VSCode Python debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Logging.html">2.10 ROS2 Logging</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.11 ROS 2 and Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Basics-CheatSheet.html">2.A Annex: ROS 2 Basics Cheat Sheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Github_Examples.html">2.B Annex: ROS 2 Github Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS2-Training-Scripts.html">2.C Annex: ROS 2 Basics training scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../navigation/index.html">3. ROS 2 Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../manipulation/index.html">4. ROS 2 Manipulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../control/index.html">5. ROS 2 Control</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS2 workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">ROS 2 basics</a></li>
+      <li class="breadcrumb-item active">ROS 2 and Docker</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/_source/basics/ROS2-Docker.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ros-2-and-docker">
+<h1>ROS 2 and Docker<a class="headerlink" href="#ros-2-and-docker" title="Link to this heading"></a></h1>
+<p>In this exercise you run ROS 2 in containers: you explore a ROS image, see which <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code> options ROS
+needs, and start an Intel RealSense camera with
+<a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/realsense_docker">realsense_docker</a>.</p>
+<p>You need Docker (see <a class="reference internal" href="../getting_started/docker.html"><span class="std std-doc">Docker basics</span></a>) and ROS 2 Jazzy on the host.
+Parts 1 to 4, 6 and the new services of part 7 work without a camera; part 5 and the first steps of part 7
+need a RealSense camera.</p>
+<p>Slides: ROS 2 Basics → Docker and ROS 2.</p>
+<section id="explore-a-ros-image">
+<h2>1. Explore a ROS image<a class="headerlink" href="#explore-a-ros-image" title="Link to this heading"></a></h2>
+<p>Start a shell in the ROS 2 Jazzy base image (<code class="docutils literal notranslate"><span class="pre">ros:jazzy</span></code> is <code class="docutils literal notranslate"><span class="pre">ros:jazzy-ros-base</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ros:jazzy
+</pre></div>
+</div>
+<p>Inside the container:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>whoami<span class="w">                     </span><span class="c1"># who are you?</span>
+getent<span class="w"> </span>passwd<span class="w"> </span><span class="m">1000</span><span class="w">         </span><span class="c1"># which user has the UID 1000?</span>
+ls<span class="w"> </span>/opt/ros<span class="w">                </span><span class="c1"># which ROS distribution?</span>
+ros2<span class="w"> </span>pkg<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">      </span><span class="c1"># how many ROS packages?</span>
+which<span class="w"> </span>colcon<span class="w"> </span>rosdep<span class="w"> </span>vcs<span class="w">    </span><span class="c1"># build tools</span>
+cat<span class="w"> </span>/ros_entrypoint.sh<span class="w">     </span><span class="c1"># why does ros2 work without sourcing setup.bash?</span>
+<span class="nb">exit</span>
+</pre></div>
+</div>
+<p>Questions:</p>
+<ul class="simple">
+<li><p>Is <code class="docutils literal notranslate"><span class="pre">rviz2</span></code> in this image? Which image would you use for it? (Slides: “ROS images from OSRF”)</p></li>
+<li><p>What happens to a file that you create in the container after <code class="docutils literal notranslate"><span class="pre">exit</span></code>?</p></li>
+</ul>
+</section>
+<section id="network-and-shared-memory">
+<h2>2. Network and shared memory<a class="headerlink" href="#network-and-shared-memory" title="Link to this heading"></a></h2>
+<p>Start a publisher in the background, then a subscriber, both with the default network:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>talker<span class="w"> </span>-e<span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">42</span><span class="w"> </span>ros:jazzy<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>-r<span class="w"> </span><span class="m">2</span><span class="w"> </span>/chatter<span class="w"> </span>std_msgs/msg/String<span class="w"> </span><span class="s2">"{data: hello}"</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>-e<span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">42</span><span class="w"> </span>ros:jazzy<span class="w"> </span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/chatter
+</pre></div>
+</div>
+<p>The messages arrive: containers on the same computer see each other. Stop with Ctrl+C, then
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">rm</span> <span class="pre">-f</span> <span class="pre">talker</span></code>.</p>
+<p>Now both with the host’s network, so that other computers would see them too:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>talker<span class="w"> </span>--network<span class="w"> </span>host<span class="w"> </span>-e<span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">42</span><span class="w"> </span>ros:jazzy<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>-r<span class="w"> </span><span class="m">2</span><span class="w"> </span>/chatter<span class="w"> </span>std_msgs/msg/String<span class="w"> </span><span class="s2">"{data: hello}"</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--network<span class="w"> </span>host<span class="w"> </span>-e<span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">42</span><span class="w"> </span>ros:jazzy<span class="w"> </span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--network<span class="w"> </span>host<span class="w"> </span>-e<span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">42</span><span class="w"> </span>ros:jazzy<span class="w"> </span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/chatter
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">/chatter</span></code> is listed, but <strong>no message arrives</strong>. With <code class="docutils literal notranslate"><span class="pre">--network</span> <span class="pre">host</span></code>, both containers seem to be on the
+same computer, so Fast DDS (the default middleware) sends the data through shared memory. Each container
+has its own shared memory, unless it runs with <code class="docutils literal notranslate"><span class="pre">--ipc</span> <span class="pre">host</span></code>. Remove the talker and repeat with
+<code class="docutils literal notranslate"><span class="pre">--network</span> <span class="pre">host</span> <span class="pre">--ipc</span> <span class="pre">host</span></code> on both commands: the messages arrive.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>talker
+</pre></div>
+</div>
+</section>
+<section id="files-in-mounted-folders">
+<h2>3. Files in mounted folders<a class="headerlink" href="#files-in-mounted-folders" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/docker_test
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>~/docker_test:/data<span class="w"> </span>ros:jazzy<span class="w"> </span>touch<span class="w"> </span>/data/as_default
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>~/docker_test:/data<span class="w"> </span>--user<span class="w"> </span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>:<span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>ros:jazzy<span class="w"> </span>touch<span class="w"> </span>/data/as_me
+ls<span class="w"> </span>-l<span class="w"> </span>~/docker_test
+</pre></div>
+</div>
+<p>Who owns the two files? Can you delete <code class="docutils literal notranslate"><span class="pre">as_default</span></code> without <code class="docutils literal notranslate"><span class="pre">sudo</span></code>?
+(Clean up: <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span> <span class="pre">--rm</span> <span class="pre">-v</span> <span class="pre">~/docker_test:/data</span> <span class="pre">ros:jazzy</span> <span class="pre">rm</span> <span class="pre">/data/as_default</span></code>.)</p>
+<p>Now start ROS as your user:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--user<span class="w"> </span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>:<span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>ros:jazzy<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'whoami; echo HOME=$HOME; ros2 topic list'</span>
+</pre></div>
+</div>
+<p>If your UID is 1000, you are <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> and it works. With another UID, the image does not know you:
+<code class="docutils literal notranslate"><span class="pre">HOME</span></code> is <code class="docutils literal notranslate"><span class="pre">/</span></code>, and ROS cannot create its log folder. Fix: <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">ROS_HOME=/tmp/.ros</span></code>, or create the user in
+the Dockerfile (part 4).</p>
+</section>
+<section id="a-real-dockerfile-realsense-docker">
+<h2>4. A real Dockerfile: realsense_docker<a class="headerlink" href="#a-real-dockerfile-realsense-docker" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ROS-Industrial-Session-Common/realsense_docker.git
+<span class="nb">cd</span><span class="w"> </span>realsense_docker
+</pre></div>
+</div>
+<p>Read the <a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/realsense_docker/blob/main/Dockerfile"><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code></a>:</p>
+<ul class="simple">
+<li><p>Which base image? Why this one and not <code class="docutils literal notranslate"><span class="pre">ros:jazzy</span></code>?</p></li>
+<li><p>Which ROS packages are installed?</p></li>
+<li><p>Which user is created, and with which UID? Why <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">-R</span> <span class="pre">a+rwX</span> <span class="pre">/home/ros</span></code> and <code class="docutils literal notranslate"><span class="pre">ENV</span> <span class="pre">HOME=...</span></code>?</p></li>
+</ul>
+<p>Read <a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/realsense_docker/blob/main/compose.yaml"><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code></a>:
+find the options of part 2 and 3 (<code class="docutils literal notranslate"><span class="pre">network_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">ipc</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code>). Which variables does it read from your shell?</p>
+<p>Get the image: <strong>pull</strong> it from the GitHub Container Registry, or <strong>build</strong> it yourself.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>ghcr.io/ros-industrial-session-common/realsense_docker:jazzy
+docker<span class="w"> </span>compose<span class="w"> </span>build
+docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>realsense
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> uses the name <code class="docutils literal notranslate"><span class="pre">realsense_docker:jazzy</span></code> (<code class="docutils literal notranslate"><span class="pre">image:</span></code>), so <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span></code> does not use the
+pulled image: it builds its own. To use the pulled one, give it that name:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>tag<span class="w"> </span>ghcr.io/ros-industrial-session-common/realsense_docker:jazzy<span class="w"> </span>realsense_docker:jazzy
+</pre></div>
+</div>
+</section>
+<section id="start-a-camera-with-docker-compose">
+<h2>5. Start a camera with Docker Compose<a class="headerlink" href="#start-a-camera-with-docker-compose" title="Link to this heading"></a></h2>
+<p>Plug in the camera. Set the environment (your UID, the <code class="docutils literal notranslate"><span class="pre">video</span></code> group, the stream profile), then find
+the serial number of your camera, from inside the container:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>set_camera_env.sh
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>realsense_1<span class="w"> </span>rs-enumerate-devices<span class="w"> </span>-s
+</pre></div>
+</div>
+<p>The RealSense driver expects the serial with a leading underscore:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">REALSENSE_1_SERIAL</span><span class="o">=</span>_&lt;your<span class="w"> </span>serial&gt;
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>realsense_1
+</pre></div>
+</div>
+<p>In a second terminal, in the same folder:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>set_camera_env.sh
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>realsense_1<span class="w"> </span>bash
+ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>camera
+ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/camera/camera_1/color/image_raw
+</pre></div>
+</div>
+<p>RViz in the container: run <code class="docutils literal notranslate"><span class="pre">xhost</span> <span class="pre">+local:docker</span></code> once on the host, then <code class="docutils literal notranslate"><span class="pre">rviz2</span></code> in the container shell.
+Add an <strong>Image</strong> display with <code class="docutils literal notranslate"><span class="pre">/camera/camera_1/color/image_raw</span></code>.</p>
+<p>On the host: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">camera</span></code>. The container uses CycloneDDS
+(<code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION=rmw_cyclonedds_cpp</span></code> in <code class="docutils literal notranslate"><span class="pre">set_camera_env.sh</span></code>): use the same on the host if the topics do
+not appear (<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">ros-jazzy-rmw-cyclonedds-cpp</span></code>).</p>
+<p>Stop with Ctrl+C, then <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">down</span></code>.</p>
+</section>
+<section id="add-a-dependency-to-the-image">
+<h2>6. Add a dependency to the image<a class="headerlink" href="#add-a-dependency-to-the-image" title="Link to this heading"></a></h2>
+<p>Add <code class="docutils literal notranslate"><span class="pre">ros-${ROS_DISTRO}-rqt-image-view</span></code> to the RealSense <code class="docutils literal notranslate"><span class="pre">apt-get</span> <span class="pre">install</span></code> in the <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>, then:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>build
+</pre></div>
+</div>
+<p>Which steps are <code class="docutils literal notranslate"><span class="pre">CACHED</span></code>, which run again? Why does the order of the instructions matter?</p>
+<p>Check: <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">run</span> <span class="pre">--rm</span> <span class="pre">realsense_1</span> <span class="pre">ros2</span> <span class="pre">pkg</span> <span class="pre">prefix</span> <span class="pre">rqt_image_view</span></code>.
+With the camera running, look at its image: <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">realsense_1</span> <span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">rqt_image_view</span> <span class="pre">rqt_image_view</span></code>.</p>
+</section>
+<section id="change-compose-yaml">
+<h2>7. Change compose.yaml<a class="headerlink" href="#change-compose-yaml" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> describes how the containers run, not what is in the image: after a change, restart the
+service, no rebuild is needed.</p>
+<ol class="arabic">
+<li><p><strong>A variable (camera):</strong> start the camera in HD:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>set_camera_env.sh<span class="w"> </span>hd
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>realsense_1
+</pre></div>
+</div>
+<p>Where does <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> use <code class="docutils literal notranslate"><span class="pre">REALSENSE_COLOR_PROFILE</span></code>? Where does its value come from?</p>
+</li>
+<li><p><strong>A launch parameter (camera):</strong> in the <code class="docutils literal notranslate"><span class="pre">command</span></code> of <code class="docutils literal notranslate"><span class="pre">realsense_1</span></code>, set <code class="docutils literal notranslate"><span class="pre">enable_depth:=false</span></code>. Restart the
+service: which topics are gone (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code>)?</p></li>
+<li><p><strong>A new service (no camera needed):</strong> look at the commented-out services at the end of <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code>
+(<code class="docutils literal notranslate"><span class="pre">realsense_2_static_tf</span></code>, …). They publish the pose of a camera in the cell with
+<code class="docutils literal notranslate"><span class="pre">static_transform_publisher</span></code>, and reuse all the settings of the camera services with
+<code class="docutils literal notranslate"><span class="pre">&lt;&lt;:</span> <span class="pre">*realsense-base</span></code>. Add a service for camera 1 in the same way, under <code class="docutils literal notranslate"><span class="pre">services:</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">camera_1_tf</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*realsense-base</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">camera_1_tf</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">      </span><span class="no">ros2 run tf2_ros static_transform_publisher</span>
+<span class="w">      </span><span class="no">--x 0.5 --y 0.0 --z 1.0 --yaw 1.57</span>
+<span class="w">      </span><span class="no">--frame-id base_link --child-frame-id camera_1_link</span>
+</pre></div>
+</div>
+<p>Start it, and check the transform from a second terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>camera_1_tf
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>camera_1_tf<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>camera_1_link
+</pre></div>
+</div>
+<p>With the camera: <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span> <span class="pre">realsense_1</span> <span class="pre">camera_1_tf</span></code>. In RViz (fixed frame <code class="docutils literal notranslate"><span class="pre">base_link</span></code>, <strong>TF</strong>
+display), the camera frames now hang below <code class="docutils literal notranslate"><span class="pre">base_link</span></code>.</p>
+</li>
+<li><p><strong>Your turn:</strong> uncomment <code class="docutils literal notranslate"><span class="pre">realsense_3_static_tf</span></code>, or add a service of your own (e.g. a frame for the
+table). Which frames does it publish?</p></li>
+</ol>
+<p>Undo your changes with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">compose.yaml</span> <span class="pre">Dockerfile</span></code>.</p>
+</section>
+<section id="clean-up">
+<h2>8. Clean up<a class="headerlink" href="#clean-up" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>down
+docker<span class="w"> </span>system<span class="w"> </span>df<span class="w">          </span><span class="c1"># how much space do images and containers use?</span>
+docker<span class="w"> </span>image<span class="w"> </span>prune<span class="w">        </span><span class="c1"># remove unnamed images left by rebuilds</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ROS2-Logging.html" class="btn btn-neutral float-left" title="ROS 2 Logging" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ROS2-Basics-CheatSheet.html" class="btn btn-neutral float-right" title="ROS 2 Jazzy CLI cheat sheet" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Fraunhofer IPA.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>
