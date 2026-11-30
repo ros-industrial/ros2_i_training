@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" font-family="Montserrat, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C2232B"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #E8EEF5; stroke: #0D355F; stroke-width: 1.5; }
+    .host { fill: #F4F4F4; stroke: #777; stroke-width: 1.2; }
+    .eng { fill: #FDF6E3; stroke: #0D355F; stroke-width: 1.5; }
+    .tc { font-size: 13px; font-weight: bold; fill: #0D355F; text-anchor: middle; }
+    .sc { font-size: 11px; fill: #333; text-anchor: middle; }
+    .code { font-family: 'Source Code Pro', monospace; font-size: 11px; fill: #C2232B; text-anchor: middle; }
+    .lr { font-size: 11px; fill: #C2232B; text-anchor: middle; }
+    .cmd { stroke: #C2232B; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
+  </style>
+
+  <!-- containers -->
+  <rect x="10" y="10" width="225" height="100" rx="6" class="box"/>
+  <text x="122" y="32" class="tc">container: camera driver</text>
+  <text x="122" y="52" class="code">realsense_docker:jazzy</text>
+  <text x="122" y="72" class="sc">Ubuntu 24.04 files, ROS 2 Jazzy,</text>
+  <text x="122" y="88" class="sc">RealSense driver</text>
+
+  <rect x="260" y="10" width="225" height="100" rx="6" class="box"/>
+  <text x="372" y="32" class="tc">container: robot bringup</text>
+  <text x="372" y="52" class="code">my_robot:jazzy</text>
+  <text x="372" y="72" class="sc">ROS 2 Jazzy, ros2_control,</text>
+  <text x="372" y="88" class="sc">the robot's driver</text>
+
+  <rect x="510" y="10" width="225" height="100" rx="6" class="box"/>
+  <text x="622" y="32" class="tc">container: older tool</text>
+  <text x="622" y="52" class="code">old_tool:humble</text>
+  <text x="622" y="72" class="sc">Ubuntu 22.04 files,</text>
+  <text x="622" y="88" class="sc">ROS 2 Humble</text>
+
+  <rect x="760" y="10" width="230" height="100" rx="6" class="host"/>
+  <text x="875" y="32" class="tc">processes on the host</text>
+  <text x="875" y="58" class="sc">your terminal, RViz,</text>
+  <text x="875" y="74" class="sc">ROS 2 nodes installed</text>
+  <text x="875" y="90" class="sc">on the host</text>
+
+  <!-- engine, kernel, hardware -->
+  <rect x="10" y="125" width="725" height="32" rx="6" class="eng"/>
+  <text x="372" y="146" class="tc">Docker Engine: starts and isolates the containers</text>
+  <rect x="10" y="168" width="980" height="32" rx="6" class="host"/>
+  <text x="500" y="189" class="tc">host: Linux kernel of the computer (e.g. Ubuntu 22.04), shared by all containers</text>
+  <rect x="10" y="211" width="980" height="32" rx="6" class="host"/>
+  <text x="500" y="232" class="tc">hardware: CPU, network, cameras, USB</text>
+
+  <!-- ROS communication -->
+  <line x1="237" y1="98" x2="258" y2="98" class="cmd" marker-end="url(#r)" marker-start="url(#r)"/>
+  <line x1="487" y1="98" x2="508" y2="98" class="cmd" marker-end="url(#r)" marker-start="url(#r)"/>
+  <line x1="737" y1="98" x2="758" y2="98" class="cmd" marker-end="url(#r)" marker-start="url(#r)"/>
+  <text x="372" y="122" class="lr">ROS 2 topics, services, actions (DDS)</text>
+</svg>
