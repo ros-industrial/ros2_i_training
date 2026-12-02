@@ -44,6 +44,7 @@ Welcome to the ROS 2 workshop!
 
 - :doc:`TF and URDF <_source/manipulation/robot_description/index>` — place frames with the rqt Frame Editor, listen to and publish frames from Python, learn URDF, build a Cartesian robot with Xacro, and combine robot and gripper models.
 - :doc:`ros2_control <_source/manipulation/ros2_control/index>` — inspect controllers and joint states, plot a joint, and send trajectories to mocked FR3 arms and to a mocked or real UR arm.
+- :doc:`Camera calibration <_source/manipulation/camera_calibration/index>` — calibrate a fixed RealSense camera against a UR robot (eye-to-hand) and publish the result in TF.
 - :doc:`MoveIt <_source/manipulation/moveit/index>` — understand the architecture, create configurations for manipulators and grippers, explore Yaskawa and AgileX examples, and control MoveIt from Python.
 
 5. ROS 2 Control
