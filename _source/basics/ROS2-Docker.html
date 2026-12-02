@@ -185,16 +185,15 @@ the Dockerfile (part 4).</p>
 <p>Read <a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/realsense_docker/blob/main/compose.yaml"><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code></a>:
 find the options of part 2 and 3 (<code class="docutils literal notranslate"><span class="pre">network_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">ipc</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code>). Which variables does it read from your shell?</p>
 <p>Get the image: <strong>pull</strong> it from the GitHub Container Registry, or <strong>build</strong> it yourself.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>ghcr.io/ros-industrial-session-common/realsense_docker:jazzy
-docker<span class="w"> </span>compose<span class="w"> </span>build
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w">       </span><span class="c1"># download the image named in compose.yaml (image:)</span>
+docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w">      </span><span class="c1"># or build it from the Dockerfile: same name</span>
 docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>realsense
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> uses the name <code class="docutils literal notranslate"><span class="pre">realsense_docker:jazzy</span></code> (<code class="docutils literal notranslate"><span class="pre">image:</span></code>), so <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span></code> does not use the
-pulled image: it builds its own. To use the pulled one, give it that name:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>tag<span class="w"> </span>ghcr.io/ros-industrial-session-common/realsense_docker:jazzy<span class="w"> </span>realsense_docker:jazzy
-</pre></div>
-</div>
+<p><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> names the image <code class="docutils literal notranslate"><span class="pre">ghcr.io/ros-industrial-session-common/realsense_docker:jazzy</span></code>
+(<code class="docutils literal notranslate"><span class="pre">image:</span></code>) and says how to build it (<code class="docutils literal notranslate"><span class="pre">build:</span></code>). <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span></code> uses the image with that name if it
+exists, and builds it otherwise. GitHub Actions builds the same image and pushes it on every change of
+the repository.</p>
 </section>
 <section id="start-a-camera-with-docker-compose">
 <h2>5. Start a camera with Docker Compose<a class="headerlink" href="#start-a-camera-with-docker-compose" title="Link to this heading"></a></h2>

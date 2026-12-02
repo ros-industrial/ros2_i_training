@@ -1,0 +1,670 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye-to-hand camera calibration &mdash; ROS2 workshop  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="MoveIt" href="../moveit/index.html" />
+    <link rel="prev" title="Camera calibration" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS2 workshop
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">1. Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../basics/index.html">2. ROS 2 Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../navigation/index.html">3. ROS 2 Navigation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">4. ROS 2 Manipulation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../robot_description/index.html">4.1 TF and URDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ros2_control/index.html">4.2 ros2_control</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">4.3 Camera calibration</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4.3.1 Eye-to-hand camera calibration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../moveit/index.html">4.4 MoveIt</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../control/index.html">5. ROS 2 Control</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS2 workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">ROS 2 Manipulation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Camera calibration</a></li>
+      <li class="breadcrumb-item active">Eye-to-hand camera calibration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/_source/manipulation/camera_calibration/01_eye_to_hand.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="eye-to-hand-camera-calibration">
+<h1>Eye-to-hand camera calibration<a class="headerlink" href="#eye-to-hand-camera-calibration" title="Link to this heading"></a></h1>
+<p>In this workshop you <strong>mount a RealSense camera</strong> somewhere in the cell and calibrate it against a <strong>UR robot</strong>. The camera is fixed. A ChArUco target is mounted on the robot wrist and moves with it. At the end you have the transform <code class="docutils literal notranslate"><span class="pre">base_link</span> <span class="pre">→</span> <span class="pre">camera_N_link</span></code>, so camera data can be used in the robot TF tree.</p>
+<p>What you use:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Camera drivers (Docker)</p></td>
+<td><p><a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/realsense_docker">realsense_docker</a>, see also <a class="reference internal" href="../../basics/ROS2-Docker.html"><span class="std std-doc">ROS 2 and Docker</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Calibration solver + RViz panel</p></td>
+<td><p><a class="reference external" href="https://github.com/ros-industrial/industrial_calibration">industrial_calibration</a> / <a class="reference external" href="https://github.com/ros-industrial/industrial_calibration_ros2">industrial_calibration_ros2</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Reference guide, target, past results</p></td>
+<td><p><a class="reference external" href="https://github.com/ROS-Industrial-Session-B/camera_calibration">camera_calibration</a></p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>Do I need to know where the camera is?</strong> Yes, but only roughly. The solver starts from a guess of the camera pose and refines it. A few centimetres and about 15° of error is fine. In step 6 you place it by eye in RViz, until the point cloud matches the robot model: no tape measure or CAD is needed.</p>
+</div></blockquote>
+<p>Throughout this guide:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_N</span></code> is the camera slot you choose in step 2. The examples use <code class="docutils literal notranslate"><span class="pre">camera_3</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;ur_type&gt;</span></code> is your robot model (<code class="docutils literal notranslate"><span class="pre">ur3e</span></code>, <code class="docutils literal notranslate"><span class="pre">ur5e</span></code>, <code class="docutils literal notranslate"><span class="pre">ur10e</span></code>, …).</p></li>
+</ul>
+<section id="before-you-start">
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p><strong>Camera drivers.</strong> Clone <code class="docutils literal notranslate"><span class="pre">realsense_docker</span></code> and download its image:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ROS-Industrial-Session-Common/realsense_docker.git
+<span class="nb">cd</span><span class="w"> </span>realsense_docker
+docker<span class="w"> </span>compose<span class="w"> </span>pull
+</pre></div>
+</div>
+<p><strong>Calibration solver.</strong> In the <code class="docutils literal notranslate"><span class="pre">src/</span></code> folder of your ROS 2 Jazzy workspace, get <code class="docutils literal notranslate"><span class="pre">industrial_calibration</span></code>
+and its dependencies with the <code class="docutils literal notranslate"><span class="pre">.repos</span></code> file of the <code class="docutils literal notranslate"><span class="pre">camera_calibration</span></code> repository, then build:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ROS-Industrial-Session-B/camera_calibration.git
+vcs<span class="w"> </span>import<span class="w"> </span>.<span class="w"> </span>&lt;<span class="w"> </span>camera_calibration/calibration_dependencies.repos
+<span class="nb">cd</span><span class="w"> </span>..
+rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-y
+colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+<p>You also need the UR driver and SciPy (step 11):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-ur-robot-driver<span class="w"> </span>python3-scipy
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="overview">
+<h2>0. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> 1. Place the camera
+ 2. Identify the camera (serial number)     ← do not skip
+ 3. Start the camera container
+ 4. Start the robot driver
+ 5. Check topics, frames and intrinsics
+ 6. Estimate the initial guesses in RViz
+ 7. Start data collection
+ 8. Collect 10–20 observations
+ 9. Write extrinsic_calibration.yaml
+10. Run the calibration in RViz
+11. Convert and publish the result
+12. Validate
+</pre></div>
+</div>
+<p>Run each long-running command in its own terminal. In every host terminal, set the same DDS settings as the containers:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="nb">export</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_cyclonedds_cpp
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="place-the-camera">
+<h2>1. Place the camera<a class="headerlink" href="#place-the-camera" title="Link to this heading"></a></h2>
+<p>Choose the camera position <strong>before</strong> calibrating. Any movement afterwards, even a bump, invalidates the result.</p>
+<ul class="simple">
+<li><p><strong>Rigid mount:</strong> use a clamp or bracket that cannot rotate. A camera that wobbles cannot be calibrated.</p></li>
+<li><p><strong>Distance:</strong> 0.5–1.2 m from where the board will be. A D435 sees depth best between 0.3 and 3 m, and the ChArUco corners need enough pixels.</p></li>
+<li><p><strong>View:</strong> the camera should see the robot’s working area, and the board on the wrist must stay <strong>fully visible</strong> across many wrist orientations.</p></li>
+<li><p><strong>Reach:</strong> the robot must be able to bring the board into the whole camera image, near and far, tilted in several directions.</p></li>
+<li><p><strong>Facing the robot:</strong> the board must face the camera, so the wrist points back towards the camera during collection. Check that the arm itself does not hide the board, and that the cable and joint limits allow those wrist poses.</p></li>
+<li><p><strong>Lighting:</strong> avoid backlight (windows behind the board) and direct reflections on the board.</p></li>
+</ul>
+<p>Start the camera (steps 2–3) and use <code class="docutils literal notranslate"><span class="pre">rqt_image_view</span></code> to fine-tune the placement before you tighten the mount.</p>
+</section>
+<hr class="docutils" />
+<section id="identify-the-camera-serial-number">
+<h2>2. Identify the camera (serial number)<a class="headerlink" href="#identify-the-camera-serial-number" title="Link to this heading"></a></h2>
+<p>The Docker setup selects cameras <strong>by serial number</strong>. If the serial is wrong, the container either fails to start or, worse, starts a different camera than the one you are calibrating.</p>
+<section id="list-the-connected-cameras">
+<h3>2.1 List the connected cameras<a class="headerlink" href="#list-the-connected-cameras" title="Link to this heading"></a></h3>
+<p>The RealSense tools are in the image. From the <code class="docutils literal notranslate"><span class="pre">realsense_docker</span></code> folder:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>realsense_docker
+<span class="nb">source</span><span class="w"> </span>set_camera_env.sh
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>realsense_1<span class="w"> </span>rs-enumerate-devices<span class="w"> </span>-s
+</pre></div>
+</div>
+<p>Example output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Device Name                   Serial Number       Firmware Version
+RealSense D435I               419522073259        5.17.0.10
+</pre></div>
+</div>
+<p>The serial is also printed on the label underneath the camera.</p>
+<blockquote>
+<div><p><strong>Tip:</strong> if several cameras are connected and you are unsure which is which, unplug all but one, run the command, and write down the serial. Repeat for each camera.</p>
+</div></blockquote>
+</section>
+<section id="put-the-serial-in-set-camera-env-sh">
+<h3>2.2 Put the serial in <code class="docutils literal notranslate"><span class="pre">set_camera_env.sh</span></code><a class="headerlink" href="#put-the-serial-in-set-camera-env-sh" title="Link to this heading"></a></h3>
+<p>Open <code class="docutils literal notranslate"><span class="pre">set_camera_env.sh</span></code> in the <code class="docutils literal notranslate"><span class="pre">realsense_docker</span></code> folder and set the slot you want to use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">REALSENSE_1_SERIAL</span><span class="o">=</span><span class="s2">"_117322070913"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">REALSENSE_2_SERIAL</span><span class="o">=</span><span class="s2">"_236522071516"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">REALSENSE_3_SERIAL</span><span class="o">=</span><span class="s2">"_419522073259"</span><span class="w">   </span><span class="c1"># ← your camera</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The value needs a <strong>leading underscore</strong> (<code class="docutils literal notranslate"><span class="pre">_419522073259</span></code>). The RealSense ROS wrapper otherwise reads the serial as a number and drops leading zeros.</p></li>
+<li><p>The slot number sets the ROS names: <code class="docutils literal notranslate"><span class="pre">camera_N</span></code>, <code class="docutils literal notranslate"><span class="pre">/camera/camera_N/...</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_N_color_optical_frame</span></code>.</p></li>
+</ul>
+</section>
+<section id="check-before-launching">
+<h3>2.3 Check before launching<a class="headerlink" href="#check-before-launching" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>realsense_docker
+<span class="nb">source</span><span class="w"> </span>set_camera_env.sh<span class="w">          </span><span class="c1"># vga (640x480) by default; "hd" for 1280x720</span>
+</pre></div>
+</div>
+<p>The script echoes the serials. Check that your slot shows the serial from step 2.1.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="start-the-camera-container">
+<h2>3. Start the camera container<a class="headerlink" href="#start-the-camera-container" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>realsense_docker
+<span class="nb">source</span><span class="w"> </span>set_camera_env.sh
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>realsense_3
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Start <strong>only</strong> the camera service. <strong>Do not</strong> start a <code class="docutils literal notranslate"><span class="pre">realsense_N_static_tf</span></code> service. Those services hold old calibration results for other camera positions. They are commented out in <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> and should stay that way.</p></li>
+<li><p>The image was downloaded with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">pull</span></code> (Before you start). Without it, the first run builds the image, which takes a few minutes.</p></li>
+</ul>
+<p>In the log, check that the driver found the device with your serial. If you see <code class="docutils literal notranslate"><span class="pre">REALSENSE_3_SERIAL</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span></code>, you forgot <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">set_camera_env.sh</span></code> in this terminal.</p>
+</section>
+<hr class="docutils" />
+<section id="start-the-robot-driver">
+<h2>4. Start the robot driver<a class="headerlink" href="#start-the-robot-driver" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ur_robot_driver<span class="w"> </span>ur_control.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ur_type:<span class="o">=</span>&lt;ur_type&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>robot_ip:<span class="o">=</span>&lt;robot_ip&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>reverse_ip:<span class="o">=</span>&lt;this_pc_ip&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_dashboard_client:<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p>(UR5e in this cell: <code class="docutils literal notranslate"><span class="pre">robot_ip:=192.168.1.10</span></code>, <code class="docutils literal notranslate"><span class="pre">reverse_ip:=192.168.1.5</span></code>.)</p>
+<p>Check the robot TF:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>tool0
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="check-topics-frames-and-intrinsics">
+<h2>5. Check topics, frames and intrinsics<a class="headerlink" href="#check-topics-frames-and-intrinsics" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>camera_3
+</pre></div>
+</div>
+<p>Expected:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/camera/camera_3/color/image_raw
+/camera/camera_3/color/camera_info
+...
+</pre></div>
+</div>
+<p><strong>Look at the image to confirm you have the right physical camera.</strong> Wave a hand in front of it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_image_view<span class="w"> </span>rqt_image_view<span class="w"> </span>/camera/camera_3/color/image_raw
+</pre></div>
+</div>
+<p>Check the optical frame published by the driver, and keep the output for step 11:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>camera_3_link<span class="w"> </span>camera_3_color_optical_frame
+</pre></div>
+</div>
+<p>Read the intrinsics, which you need in step 9:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/camera/camera_3/color/camera_info
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">k</span></code> is <code class="docutils literal notranslate"><span class="pre">[fx,</span> <span class="pre">0,</span> <span class="pre">cx,</span> <span class="pre">0,</span> <span class="pre">fy,</span> <span class="pre">cy,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1]</span></code>. The intrinsics depend on the resolution. Use the <strong>same profile</strong> (vga/hd) for data collection and for the yaml.</p>
+</section>
+<hr class="docutils" />
+<section id="estimate-the-initial-guesses-in-rviz">
+<h2>6. Estimate the initial guesses in RViz<a class="headerlink" href="#estimate-the-initial-guesses-in-rviz" title="Link to this heading"></a></h2>
+<p>The solver needs two rough transforms:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Guess</p></th>
+<th class="head"><p>From → To</p></th>
+<th class="head"><p>How</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Camera</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base_link</span></code> → <code class="docutils literal notranslate"><span class="pre">camera_3_color_optical_frame</span></code></p></td>
+<td><p>Place <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code> by eye in RViz, then read the optical frame (6.1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Target</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wrist_3_link</span></code> → <code class="docutils literal notranslate"><span class="pre">cal_target_frame</span></code></p></td>
+<td><p>Look at the board on the wrist (6.2)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="camera-guess-place-the-camera-frame-by-eye">
+<h3>6.1 Camera guess: place the camera frame by eye<a class="headerlink" href="#camera-guess-place-the-camera-frame-by-eye" title="Link to this heading"></a></h3>
+<p>The camera has two frames:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code>, the body of the camera, with the usual ROS axes: <strong>X forward</strong> (the viewing direction),
+Y left, Z up. Its pose is easy to guess.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_3_color_optical_frame</span></code>, the frame the solver needs, with the camera axes: Z forward, X right,
+Y down. The driver already publishes <code class="docutils literal notranslate"><span class="pre">camera_3_link</span> <span class="pre">→</span> <span class="pre">camera_3_color_optical_frame</span></code>.</p></li>
+</ul>
+<p align="center">
+  <img src="../../../_static/manipulation/camera_calibration/realsense_urdf.png" alt="RealSense optical frame convention" width="480" />
+  <br/><em>Optical frame: X red (right), Y green (down), Z blue (forward)</em>
+</p>
+<p>So you only place <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code>, and TF computes the optical frame for you.</p>
+<p><strong>A. Publish a guess of <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code></strong> in <code class="docutils literal notranslate"><span class="pre">base_link</span></code> (metres and radians):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--x</span> <span class="pre">--y</span> <span class="pre">--z</span></code>: where the camera is. The TF display in RViz shows the axes of <code class="docutils literal notranslate"><span class="pre">base_link</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--yaw</span></code>: where the camera looks, turned around Z of <code class="docutils literal notranslate"><span class="pre">base_link</span></code>: <code class="docutils literal notranslate"><span class="pre">0</span></code> along +X, <code class="docutils literal notranslate"><span class="pre">3.14</span></code> along −X.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--pitch</span></code>: how much it looks down (positive = down).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--roll</span></code>: only for a camera mounted sideways (<code class="docutils literal notranslate"><span class="pre">1.57</span></code>, <code class="docutils literal notranslate"><span class="pre">-1.57</span></code>) or upside down (<code class="docutils literal notranslate"><span class="pre">3.14</span></code>).</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># example: camera at the side of the cell, looking down at the robot</span>
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>static_transform_publisher<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--x<span class="w"> </span><span class="m">1</span>.0<span class="w"> </span>--y<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--z<span class="w"> </span><span class="m">0</span>.8<span class="w"> </span>--yaw<span class="w"> </span>-2.7<span class="w"> </span>--pitch<span class="w"> </span><span class="m">0</span>.4<span class="w"> </span>--roll<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--frame-id<span class="w"> </span>base_link<span class="w"> </span>--child-frame-id<span class="w"> </span>camera_3_link
+</pre></div>
+</div>
+<blockquote>
+<div><p>Publish the guess on <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code>, <strong>not</strong> on the optical frame. The driver already publishes
+<code class="docutils literal notranslate"><span class="pre">camera_3_link</span> <span class="pre">→</span> <span class="pre">camera_3_color_optical_frame</span></code>, and a second parent would break TF.</p>
+</div></blockquote>
+<p><strong>Option: the Frame Editor.</strong> Instead of restarting <code class="docutils literal notranslate"><span class="pre">static_transform_publisher</span></code> after every change, add a
+frame <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code> with parent <code class="docutils literal notranslate"><span class="pre">base_link</span></code> in the <a class="reference internal" href="../tf/01_tf_frame_editor.html"><span class="std std-doc">Frame Editor</span></a>, and type
+its pose (<code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code> are roll, pitch, yaw) or drag it in RViz (InteractiveMarkers display). The point
+cloud follows at once.</p>
+<p><strong>B. Check it in RViz</strong> (Fixed Frame <code class="docutils literal notranslate"><span class="pre">base_link</span></code>): add <strong>RobotModel</strong>, <strong>TF</strong> and <strong>PointCloud2</strong>
+(<code class="docutils literal notranslate"><span class="pre">/camera/camera_3/depth/color/points</span></code>) displays. Correct the values until:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>Expected</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Camera frame position</p></td>
+<td><p>Where the camera physically is</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blue Z axis of <code class="docutils literal notranslate"><span class="pre">camera_3_color_optical_frame</span></code></p></td>
+<td><p>Points at the workspace</p></td>
+</tr>
+<tr class="row-even"><td><p>Red X axis</p></td>
+<td><p>Points to the image’s right</p></td>
+</tr>
+<tr class="row-odd"><td><p>Point cloud</p></td>
+<td><p>Roughly overlaps the robot model, maybe off by some cm or degrees</p></td>
+</tr>
+</tbody>
+</table>
+<p>A few centimetres and about 15° of error is fine.</p>
+<p><strong>C. Read the optical frame guess</strong>, which you need in step 9:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>camera_3_color_optical_frame
+</pre></div>
+</div>
+<p>Note the translation (x, y, z) and the quaternion (qx, qy, qz, qw).</p>
+</section>
+<section id="target-guess">
+<h3>6.2 Target guess<a class="headerlink" href="#target-guess" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">cal_target_frame</span></code> is the board frame. <code class="docutils literal notranslate"><span class="pre">wrist_3_link</span></code> is the last robot link, at the flange centre, with <strong>Z pointing out of the flange</strong>.</p>
+<p>For a board mounted roughly flat on the flange, facing away from the robot, this guess is usually close enough:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x: 0.05  y: -0.10  z: 0.01   qx: 0.0  qy: 1.0  qz: 0.0  qw: 0.0
+</pre></div>
+</div>
+<p>If your board sits on a bracket, measure its offset from the flange along the <code class="docutils literal notranslate"><span class="pre">wrist_3_link</span></code> axes shown in RViz.</p>
+<p>Check it in RViz:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># target guess (wrist_3_link -&gt; cal_target_frame)</span>
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>static_transform_publisher<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--x<span class="w"> </span><span class="m">0</span>.05<span class="w"> </span>--y<span class="w"> </span>-0.10<span class="w"> </span>--z<span class="w"> </span><span class="m">0</span>.01<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--qx<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span>--qy<span class="w"> </span><span class="m">1</span>.0<span class="w"> </span>--qz<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span>--qw<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--frame-id<span class="w"> </span>wrist_3_link<span class="w"> </span>--child-frame-id<span class="w"> </span>cal_target_frame
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cal_target_frame</span></code> must move with the wrist, near the board.</p>
+<p>Stop both publishers (and remove <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code> from the Frame Editor) before step 11. They are only guesses.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="start-data-collection">
+<h2>7. Start data collection<a class="headerlink" href="#start-data-collection" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>install/setup.bash<span class="w">   </span><span class="c1"># from the root of your workspace</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>industrial_calibration_ros<span class="w"> </span>data_collection.launch.xml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>static_camera:<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>camera_mount_frame:<span class="o">=</span>base_link<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>target_mount_frame:<span class="o">=</span>wrist_3_link<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>camera_frame:<span class="o">=</span>camera_3_color_optical_frame<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>image_topic:<span class="o">=</span>/camera/camera_3/color/image_raw
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Eye-to-hand value</p></th>
+<th class="head"><p>Why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static_camera</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>The camera does not move</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_mount_frame</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base_link</span></code></p></td>
+<td><p>The camera is fixed relative to the base</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target_mount_frame</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wrist_3_link</span></code></p></td>
+<td><p>The board is on the wrist</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>⚠️ Do not swap <code class="docutils literal notranslate"><span class="pre">camera_mount_frame</span></code> and <code class="docutils literal notranslate"><span class="pre">target_mount_frame</span></code>. If you do, every recorded robot pose is inverted and the result is wrong. Nothing warns you about it.</p>
+</div></blockquote>
+<p>Use the printed <a class="reference download internal" download="" href="../../../_downloads/ce3503a841bfabb0b4008f48975546b3/cible_charuco_10x6.png"><span class="xref download myst">10×6 board</span></a> at 1:1 scale. Measure one square and one marker with a caliper. The board size in <code class="docutils literal notranslate"><span class="pre">target_detector_config.yaml</span></code> (in <code class="docutils literal notranslate"><span class="pre">industrial_calibration_ros2/config/</span></code>) must match your printed board.</p>
+</section>
+<hr class="docutils" />
+<section id="collect-1020-observations">
+<h2>8. Collect 10–20 observations<a class="headerlink" href="#collect-1020-observations" title="Link to this heading"></a></h2>
+<p>Move the robot so that the board is <strong>fully visible</strong>. For each pose, click <strong>“Calls the observation trigger service using ROS”</strong> in the RViz panel:</p>
+<p align="center">
+  <img src="../../../_static/manipulation/camera_calibration/save_position.png" alt="Trigger an observation" width="700" />
+</p>
+<p>Example of a good observation from an earlier run in this cell (the whole board is visible, tilted, sharp):</p>
+<p align="center">
+  <img src="../../../_static/manipulation/camera_calibration/example_observation.png" alt="Example observation" width="480" />
+</p>
+<p>How to choose good poses:</p>
+<ul class="simple">
+<li><p><strong>Vary the orientation</strong>: tilt the board ±30–45° around different axes. Changes in rotation are what make the result accurate. Translation alone is not enough.</p></li>
+<li><p>Cover different areas of the image: centre, corners, near and far.</p></li>
+<li><p>Keep the robot <strong>still</strong> when you trigger, to avoid motion blur and TF lag.</p></li>
+<li><p>Avoid reflections and glare on the board.</p></li>
+</ul>
+<p>When you are done, click <strong>“Save dataset”</strong>:</p>
+<p align="center">
+  <img src="../../../_static/manipulation/camera_calibration/save_button.png" alt="Save dataset" width="700" />
+</p>
+<p>RViz prints the output folder, for example <code class="docutils literal notranslate"><span class="pre">/tmp/calibration/2026-12-01_14:22:11/</span></code>. <strong><code class="docutils literal notranslate"><span class="pre">/tmp</span></code> is cleared on reboot</strong>, so copy the folder somewhere permanent, for example <a class="reference external" href="https://github.com/ROS-Industrial-Session-B/camera_calibration/tree/main/Collected_data/Eye-to-hand">camera_calibration/Collected_data/Eye-to-hand/</a>.</p>
+<p>Headless alternative to the buttons:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/trigger<span class="w"> </span>std_srvs/srv/Trigger<span class="w"> </span><span class="o">{}</span><span class="w">   </span><span class="c1"># each pose</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/save<span class="w">    </span>std_srvs/srv/Trigger<span class="w"> </span><span class="o">{}</span><span class="w">   </span><span class="c1"># at the end</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="write-extrinsic-calibration-yaml">
+<h2>9. Write <code class="docutils literal notranslate"><span class="pre">extrinsic_calibration.yaml</span></code><a class="headerlink" href="#write-extrinsic-calibration-yaml" title="Link to this heading"></a></h2>
+<p>Create the file next to your dataset. Replace every value marked ← with your own:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">static_camera</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">            </span><span class="c1"># eye-to-hand</span>
+<span class="nt">homography_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+
+<span class="nt">intrinsics</span><span class="p">:</span><span class="w">                    </span><span class="c1"># ← from step 5 (camera_info), same resolution as the dataset</span>
+<span class="w">  </span><span class="nt">fx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">606.75</span>
+<span class="w">  </span><span class="nt">fy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">606.80</span>
+<span class="w">  </span><span class="nt">cx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">319.22</span>
+<span class="w">  </span><span class="nt">cy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">251.27</span>
+
+<span class="nt">target_finder</span><span class="p">:</span><span class="w">                 </span><span class="c1"># must match the printed board (measure it!)</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CharucoGridTargetFinder</span>
+<span class="w">  </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">  </span><span class="nt">cols</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">  </span><span class="nt">chessboard_dim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0275</span><span class="w">       </span><span class="c1"># ← square size [m]</span>
+<span class="w">  </span><span class="nt">aruco_marker_dim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0213</span><span class="w">     </span><span class="c1"># ← marker size [m]</span>
+<span class="w">  </span><span class="nt">dictionary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">                </span><span class="c1"># DICT_4X4_250</span>
+
+<span class="nt">camera_mount_to_camera_guess</span><span class="p">:</span><span class="w">  </span><span class="c1"># ← from step 6.1 C: tf2_echo base_link camera_3_color_optical_frame</span>
+<span class="w">  </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.600</span>
+<span class="w">  </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.400</span>
+<span class="w">  </span><span class="nt">z</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.900</span>
+<span class="w">  </span><span class="nt">qx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">  </span><span class="nt">qy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">  </span><span class="nt">qz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">  </span><span class="nt">qw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+
+<span class="nt">target_mount_to_target_guess</span><span class="p">:</span><span class="w">  </span><span class="c1"># ← wrist_3_link -&gt; cal_target_frame (step 6.2)</span>
+<span class="w">  </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<span class="w">  </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.10</span>
+<span class="w">  </span><span class="nt">z</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span>
+<span class="w">  </span><span class="nt">qx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">  </span><span class="nt">qy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">qz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">  </span><span class="nt">qw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>The camera guess here is for the <strong>optical frame</strong> (<code class="docutils literal notranslate"><span class="pre">tf2_echo</span> <span class="pre">base_link</span> <span class="pre">camera_3_color_optical_frame</span></code>), not for <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code>. If you get <em>“Projected target feature lies behind the image plane”</em>, you probably used the <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code> pose, or the guess points away from the target.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="run-the-calibration-in-rviz">
+<h2>10. Run the calibration in RViz<a class="headerlink" href="#run-the-calibration-in-rviz" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p><strong>Load observations file…</strong> → select <code class="docutils literal notranslate"><span class="pre">cal_data.yaml</span></code> from your dataset.</p>
+<p align="center"><img src="../../../_static/manipulation/camera_calibration/load_observations_file_button.png" alt="Load observations" width="700" /></p>
+</li>
+<li><p><strong>Load extrinsic calibration configuration file…</strong> → select <code class="docutils literal notranslate"><span class="pre">extrinsic_calibration.yaml</span></code>.</p>
+<p align="center"><img src="../../../_static/manipulation/camera_calibration/load_data_file_button.png" alt="Load configuration" width="700" /></p>
+</li>
+<li><p>Open the <strong>Observations</strong> tab and click through the rows. The detected corners must sit on the board. Remove bad observations.</p></li>
+<li><p>Click <strong>Run calibration</strong> (green play button).</p>
+<p align="center"><img src="../../../_static/manipulation/camera_calibration/calculate_button.png" alt="Run calibration" width="700" /></p>
+</li>
+<li><p>Click <strong>Save calibration results</strong>.</p>
+<p align="center"><img src="../../../_static/manipulation/camera_calibration/save_calibration_button.png" alt="Save calibration results" width="700" /></p>
+</li>
+</ol>
+<section id="is-the-result-good">
+<h3>Is the result good?<a class="headerlink" href="#is-the-result-good" title="Link to this heading"></a></h3>
+<p>Open <code class="docutils literal notranslate"><span class="pre">extrinsic_calibration_result.yaml</span></code> and check:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Good</p></th>
+<th class="head"><p>Bad</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> → check the guesses (step 6) and frames</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">final_cost_per_obs</span></code></p></td>
+<td><p>&lt; 0.5 px (an earlier run in this cell: 0.22)</p></td>
+<td><p>&gt; 2 px → bad observations, wrong board size or wrong intrinsics</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">final_cost_per_obs</span></code> is the average reprojection error in pixels: the gap between where the board actually appears in the image and where the result predicts it.</p>
+<p>Also compare the result with your guess. A difference of a few centimetres is normal. A difference of tens of centimetres or a flipped orientation means something is wrong.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="convert-and-publish-the-result">
+<h2>11. Convert and publish the result<a class="headerlink" href="#convert-and-publish-the-result" title="Link to this heading"></a></h2>
+<p>The solver gives <code class="docutils literal notranslate"><span class="pre">camera_mount_to_camera</span></code> = <strong><code class="docutils literal notranslate"><span class="pre">base_link</span> <span class="pre">→</span> <span class="pre">camera_3_color_optical_frame</span></code></strong>. The driver owns <code class="docutils literal notranslate"><span class="pre">camera_3_link</span> <span class="pre">→</span> <span class="pre">optical</span></code>, so you publish <strong><code class="docutils literal notranslate"><span class="pre">base_link</span> <span class="pre">→</span> <span class="pre">camera_3_link</span></code></strong>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>T_base_link = T_base_optical · (T_link_optical)⁻¹
+</pre></div>
+</div>
+<p>Get <code class="docutils literal notranslate"><span class="pre">T_link_optical</span></code> from step 5 (<code class="docutils literal notranslate"><span class="pre">tf2_echo</span> <span class="pre">camera_3_link</span> <span class="pre">camera_3_color_optical_frame</span></code>). Then run:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># convert_result.py  —  python3 convert_result.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rotation</span> <span class="k">as</span> <span class="n">R</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">q</span><span class="p">):</span>                       <span class="c1"># q = [qx, qy, qz, qw]</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span> <span class="n">M</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">from_quat</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">();</span> <span class="n">M</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">xyz</span><span class="p">;</span> <span class="k">return</span> <span class="n">M</span>
+
+<span class="c1"># ← camera_mount_to_camera from extrinsic_calibration_result.yaml</span>
+<span class="n">T_base_opt</span> <span class="o">=</span> <span class="n">T</span><span class="p">([</span><span class="o">-</span><span class="mf">0.58289</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.29823</span><span class="p">,</span> <span class="mf">1.09909</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.95568</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.06344</span><span class="p">,</span> <span class="mf">0.01721</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.28699</span><span class="p">])</span>
+<span class="c1"># ← from: ros2 run tf2_ros tf2_echo camera_3_link camera_3_color_optical_frame</span>
+<span class="n">T_link_opt</span> <span class="o">=</span> <span class="n">T</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.015</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+
+<span class="n">T_base_link</span> <span class="o">=</span> <span class="n">T_base_opt</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">T_link_opt</span><span class="p">)</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">T_base_link</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">qx</span><span class="p">,</span> <span class="n">qy</span><span class="p">,</span> <span class="n">qz</span><span class="p">,</span> <span class="n">qw</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">from_matrix</span><span class="p">(</span><span class="n">T_base_link</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span><span class="o">.</span><span class="n">as_quat</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--x </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> --y </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> --z </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"--qx </span><span class="si">{</span><span class="n">qx</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> --qy </span><span class="si">{</span><span class="n">qy</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> --qz </span><span class="si">{</span><span class="n">qz</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> --qw </span><span class="si">{</span><span class="n">qw</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Publish it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>static_transform_publisher<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&lt;values<span class="w"> </span>printed<span class="w"> </span>above&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--frame-id<span class="w"> </span>base_link<span class="w"> </span>--child-frame-id<span class="w"> </span>camera_3_link
+</pre></div>
+</div>
+<p>To make it permanent, add a <code class="docutils literal notranslate"><span class="pre">realsense_N_static_tf</span></code> service with these values to <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> (copy the commented example). Record the result in <a class="reference external" href="https://github.com/ROS-Industrial-Session-B/camera_calibration/blob/main/Collected_data/result.md">camera_calibration/Collected_data/result.md</a> with the date, the dataset and the final cost.</p>
+<blockquote>
+<div><p>For a URDF that uses <code class="docutils literal notranslate"><span class="pre">camera_N_bottom_screw_frame</span></code> instead, use <a class="reference external" href="https://github.com/ROS-Industrial-Session-B/camera_calibration/blob/main/base_link_to_camera_link/README.md">camera_calibration/base_link_to_camera_link/calcul_tf.py</a>.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="validate">
+<h2>12. Validate<a class="headerlink" href="#validate" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>In RViz, show the robot model and the point cloud <code class="docutils literal notranslate"><span class="pre">/camera/camera_3/depth/color/points</span></code> in the <code class="docutils literal notranslate"><span class="pre">base_link</span></code> fixed frame. The robot links in the cloud should line up with the robot model within about 1 cm.</p></li>
+<li><p>Move the wrist slowly. The cloud of the gripper or board must follow the model without lag or offset.</p></li>
+<li><p>Touch a known point with the TCP and compare its position with the same point in the cloud.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Likely cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Container exits: <code class="docutils literal notranslate"><span class="pre">REALSENSE_N_SERIAL</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">set_camera_env.sh</span></code> was not run in that terminal</p></td>
+</tr>
+<tr class="row-odd"><td><p>Container starts but no device found</p></td>
+<td><p>Wrong serial or missing <code class="docutils literal notranslate"><span class="pre">_</span></code> prefix → redo step 2</p></td>
+</tr>
+<tr class="row-even"><td><p>Wrong image on <code class="docutils literal notranslate"><span class="pre">/camera/camera_N/...</span></code></p></td>
+<td><p>Serial assigned to the wrong slot → redo step 2.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>No topics visible on the host</p></td>
+<td><p>Host <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> / <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> differ from the container</p></td>
+</tr>
+<tr class="row-even"><td><p>Point cloud upside down or rotated around the view axis</p></td>
+<td><p>Camera not upright → change <code class="docutils literal notranslate"><span class="pre">--roll</span></code> of the camera guess (6.1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>TF flickering, “frame has two parents”</p></td>
+<td><p>Guess published on the optical frame, or an old <code class="docutils literal notranslate"><span class="pre">*_static_tf</span></code> service is still running</p></td>
+</tr>
+<tr class="row-even"><td><p>“Projected target feature lies behind the image plane”</p></td>
+<td><p>Camera guess is the <code class="docutils literal notranslate"><span class="pre">camera_3_link</span></code> pose instead of the optical frame, or Z points away from the target</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">final_cost_per_obs</span></code> high</p></td>
+<td><p>Wrong board dimensions, intrinsics from another resolution, blurry or partly visible boards</p></td>
+</tr>
+<tr class="row-even"><td><p>Result is mirrored or far off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera_mount_frame</span></code> and <code class="docutils literal notranslate"><span class="pre">target_mount_frame</span></code> swapped in step 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Result was good, now it is off</p></td>
+<td><p>The camera mount moved → recalibrate</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Camera calibration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../moveit/index.html" class="btn btn-neutral float-right" title="MoveIt" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Fraunhofer IPA.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>
