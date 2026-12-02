@@ -1,0 +1,447 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a URDF with the frame editor &mdash; ROS2 workshop  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="URDF-XACRO exercice: build a cartesian robot description" href="02_urdf_xacro_exercice_cartesian_robot.html" />
+    <link rel="prev" title="URDF" href="01_urdf_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS2 workshop
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">1. Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../basics/index.html">2. ROS 2 Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../navigation/index.html">3. ROS 2 Navigation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">4. ROS 2 Manipulation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../robot_description/index.html">4.1 TF and URDF</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../tf/01_tf_frame_editor.html">4.1.1 TF and rqt Frame Editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tf/02_tf_python.html">4.1.2 TF and Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_urdf_introduction.html">4.1.3 URDF Introduction</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4.1.4 Create a URDF with the Frame Editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_urdf_xacro_exercice_cartesian_robot.html">4.1.5 Build a Cartesian robot description using URDF and Xacro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ur_robot_cell.html">4.1.6 Combine different models: example of a UR robot cell with a Schunk gripper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ros2_control/index.html">4.2 ros2_control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moveit/index.html">4.3 MoveIt</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../control/index.html">5. ROS 2 Control</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS2 workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">ROS 2 Manipulation</a></li>
+          <li class="breadcrumb-item"><a href="../robot_description/index.html">TF and URDF</a></li>
+      <li class="breadcrumb-item active">Create a URDF with the frame editor</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/_source/manipulation/urdf/03_urdf_frame_editor.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="create-a-urdf-with-the-frame-editor">
+<h1>Create a URDF with the frame editor<a class="headerlink" href="#create-a-urdf-with-the-frame-editor" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>The frame editor can <strong>show your frames as a URDF</strong> while you work, and <strong>export it</strong> as URDF or xacro.</p></li>
+<li><p>Each <strong>frame</strong> becomes a URDF <strong>link</strong>. Its <strong>parent</strong> and <strong>pose</strong> become a <strong>joint</strong>. Its <strong>shape</strong> becomes the <strong>visual</strong> of the link.</p></li>
+<li><p>In this guide you build a <strong>small cell: a table with a box on top</strong>. No URDF knowledge is needed to start.</p></li>
+</ul>
+<p><img alt="The finished table in rviz" src="../../../_images/01_rviz_result.png" /></p>
+<p><em>RViz: the finished cell. The arrows and rings are the drag handles of the selected frame (optional, see “Set up rviz”).</em></p>
+<section id="installation">
+<h2>Installation:<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<p>Build the Frame Editor as in <a class="reference internal" href="../tf/01_tf_frame_editor.html"><span class="std std-doc">TF and rqt Frame Editor</span></a> (part 1), and source the workspace.</p>
+<section id="start-rqt">
+<h3>Start rqt.<a class="headerlink" href="#start-rqt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rqt</span> <span class="o">--</span><span class="n">force</span><span class="o">-</span><span class="n">discover</span>
+</pre></div>
+</div>
+</section>
+<section id="select-plugins-frame-editor-plugin">
+<h3>Select <em>Plugins → Frame Editor Plugin</em>.<a class="headerlink" href="#select-plugins-frame-editor-plugin" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Click <strong>URDF</strong> in the toolbar to show the URDF panel (make the window wide, so that everything fits).</p></li>
+</ul>
+</section>
+</section>
+<section id="overview-of-the-window">
+<h2>Overview of the window:<a class="headerlink" href="#overview-of-the-window" title="Link to this heading"></a></h2>
+<p><img alt="The frame editor with the URDF panel" src="../../../_images/02_overview.png" /></p>
+<p><em>Frame editor: the whole window, with the URDF panel open on the right.</em></p>
+</section>
+<section id="set-up-rviz">
+<h2>Set up rviz:<a class="headerlink" href="#set-up-rviz" title="Link to this heading"></a></h2>
+<section id="start-rviz-in-a-second-terminal">
+<h3>Start rviz in a second terminal.<a class="headerlink" href="#start-rviz-in-a-second-terminal" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rviz2</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Keep the frame editor running. Its topics only show up in rviz while it is running.</p></li>
+<li><p>Set the <strong>Fixed Frame</strong> to <code class="docutils literal notranslate"><span class="pre">world</span></code>. It appears after you add your first frame.</p></li>
+<li><p>Click <strong>Add</strong>, choose <em>By display type</em> and add a <strong>TF</strong> display to see the frames.</p></li>
+</ul>
+</section>
+<section id="add-the-marker-display-without-it-no-shapes-are-visible-in-rviz">
+<h3>Add the Marker display. Without it, no shapes are visible in rviz.<a class="headerlink" href="#add-the-marker-display-without-it-no-shapes-are-visible-in-rviz" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Click <strong>Add</strong>, stay on the tab <strong>By display type</strong>, select <strong>Marker</strong> and click <strong>OK</strong>.</p></li>
+</ul>
+<p><img alt="The Add dialog of rviz, tab By display type" src="../../../_images/03_rviz_add_marker.png" /></p>
+<p><em>RViz: the Add dialog, tab “By display type”.</em></p>
+<ul class="simple">
+<li><p>The new display shows an error, because it has no topic yet. Open <strong>Marker</strong> in the Displays panel, click the value of <strong>Topic</strong>, open the list and select <code class="docutils literal notranslate"><span class="pre">/frame_editor_marker</span></code>.</p></li>
+</ul>
+<p><img alt="Selecting the topic of the Marker display" src="../../../_images/04_rviz_marker_topic.png" /></p>
+<p><em>RViz: the Topic of the new Marker display.</em></p>
+<ul class="simple">
+<li><p>Without the Marker display you only see the axes of your frames, but <strong>not their shapes</strong>.</p></li>
+</ul>
+<p><img alt="The Displays panel of rviz" src="../../../_images/05_rviz_displays.png" /></p>
+<p><em>RViz: the Displays panel with Fixed Frame, TF and the Marker display.</em></p>
+<ul class="simple">
+<li><p>Shapes are not published too often, so it may take some seconds for them to appear.</p></li>
+</ul>
+</section>
+<section id="optional-add-the-interactivemarkers-display-to-drag-frames">
+<h3>Optional: add the InteractiveMarkers display to drag frames.<a class="headerlink" href="#optional-add-the-interactivemarkers-display-to-drag-frames" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>You only need it if you want to <strong>drag frames with the mouse</strong>. Without it, type the values into the fields of the editor.</p></li>
+<li><p>Click <strong>Add</strong>, select <strong>InteractiveMarkers</strong> in the tab <strong>By display type</strong> and click <strong>OK</strong>. Then set its <strong>Interactive Markers Namespace</strong> to <code class="docutils literal notranslate"><span class="pre">/frame_editor_interactive</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="build-the-table">
+<h2>Build the table<a class="headerlink" href="#build-the-table" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Build a <strong>table with a box on top</strong> from simple shapes: a table top, four legs and a box.</p></li>
+<li><p>Use these names, so that you can follow the rest of the guide: <code class="docutils literal notranslate"><span class="pre">table_top</span></code>, <code class="docutils literal notranslate"><span class="pre">leg_front_left</span></code>, <code class="docutils literal notranslate"><span class="pre">leg_front_right</span></code>, <code class="docutils literal notranslate"><span class="pre">leg_back_left</span></code>, <code class="docutils literal notranslate"><span class="pre">leg_back_right</span></code> and <code class="docutils literal notranslate"><span class="pre">box</span></code>.</p></li>
+<li><p><strong>You choose the sizes and positions.</strong> There are no values to copy. Try, look at rviz, and correct.</p></li>
+</ul>
+<section id="how-to-check-what-you-did">
+<h3>How to check what you did:<a class="headerlink" href="#how-to-check-what-you-did" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Look in rviz:</strong> do the legs touch the table top? Does the box stand on it?</p></li>
+<li><p><strong>Check the parents:</strong> a pose is always <strong>relative to the parent</strong>. Move the table top: everything that belongs to the table should move with it. If a leg stays behind, it has the wrong parent.</p></li>
+<li><p><strong>Look at the URDF panel:</strong> the joint of every frame shows its <code class="docutils literal notranslate"><span class="pre">parent</span></code>, its <code class="docutils literal notranslate"><span class="pre">child</span></code> and its position (<code class="docutils literal notranslate"><span class="pre">xyz</span></code>).</p></li>
+<li><p><strong>Place frames visually</strong> by dragging them in rviz (needs the InteractiveMarkers display), or <strong>calculate</strong> the numbers: a frame sits in the <strong>center</strong> of its shape, and all sizes and positions are in <strong>metres</strong>.</p></li>
+</ul>
+</section>
+<section id="step-1-add-the-table-top">
+<h3>Step 1: Add the table top<a class="headerlink" href="#step-1-add-the-table-top" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Click <strong>Add New</strong>, type <code class="docutils literal notranslate"><span class="pre">table_top</span></code> and choose a parent. It is the first frame, so use <code class="docutils literal notranslate"><span class="pre">world</span></code>. If <code class="docutils literal notranslate"><span class="pre">world</span></code> is not in the list, just type it into the field.</p></li>
+</ul>
+<p><img alt="The two dialogs of Add New" src="../../../_images/06_add_frame.png" /></p>
+<p><em>Frame editor: the two dialogs of <strong>Add New</strong>, first the name, then the parent.</em></p>
+<ul class="simple">
+<li><p><strong>Click the new frame in the list</strong> to select it. It is not selected automatically.</p></li>
+<li><p>Raise it with <strong>z</strong>, to the height of a table.</p></li>
+<li><p>Set the <strong>Style</strong> to <code class="docutils literal notranslate"><span class="pre">cube</span></code>. A new cube is 1 x 1 x 1, so set <strong>Length</strong>, <strong>Width</strong> and <strong>Height</strong> to make a flat, wide top.</p></li>
+<li><p>Click <strong>Set Color</strong> and pick a color. Set <strong>Alpha</strong> to <code class="docutils literal notranslate"><span class="pre">1</span></code> for a solid shape (0 is invisible).</p></li>
+<li><p>Values are applied when you <strong>press Enter</strong> or leave the field.</p></li>
+<li><p>Watch the <strong>URDF panel</strong>: your frame is now a <strong>link</strong> with its shape, and a <strong>joint</strong> connects it to <code class="docutils literal notranslate"><span class="pre">world</span></code>.</p></li>
+</ul>
+<p><img alt="Editing the table top" src="../../../_images/07_table_top.png" /></p>
+<p><em>Frame editor: step 1. On the left the table top, on the right the URDF panel with its new link and joint.</em></p>
+<ul class="simple">
+<li><p>In rviz you now see the table top, floating in the air:</p></li>
+</ul>
+<p><img alt="The table top in rviz" src="../../../_images/08_rviz_table_top.png" /></p>
+<p><em>RViz: the table top after step 1.</em></p>
+</section>
+<section id="step-2-add-the-legs">
+<h3>Step 2: Add the legs<a class="headerlink" href="#step-2-add-the-legs" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">leg_front_left</span></code>. <strong>Which parent?</strong> Think about what should move together with what, and test it as described above.</p></li>
+<li><p>Select it. Make it a thin, tall <code class="docutils literal notranslate"><span class="pre">cube</span></code> and give it a color.</p></li>
+<li><p>Move it under one corner of the table top. The pose is relative to the parent, so a leg that hangs below the table top has a <strong>negative z</strong>. To calculate it: half the height of the leg plus half the thickness of the table top.</p></li>
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">legs</span></code> into <strong>Group</strong>.</p></li>
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">leg_front_left</span></code> again and click <strong>Duplicate</strong>. Type <code class="docutils literal notranslate"><span class="pre">leg_front_right</span></code>.</p></li>
+<li><p>Select the new leg and change its <strong>x</strong> and <strong>y</strong>.</p></li>
+<li><p>Do the same for the two back legs.</p></li>
+<li><p>In the <strong>URDF panel</strong>, every leg appears with its own link and its own joint.</p></li>
+</ul>
+<p><img alt="Duplicating and grouping the legs" src="../../../_images/09_legs.png" /></p>
+<p><em>Frame editor: step 2. On the left the legs, on the right the URDF panel with a link and a joint for each leg.</em></p>
+<ul class="simple">
+<li><p>In rviz the table now stands on its four legs:</p></li>
+</ul>
+<p><img alt="The table with legs in rviz" src="../../../_images/10_rviz_legs.png" /></p>
+<p><em>RViz: the table after step 2.</em></p>
+<ul class="simple">
+<li><p>Finish one leg completely before you duplicate it. Then you only have to change <strong>x</strong> and <strong>y</strong> on the copies.</p></li>
+<li><p><strong>Group</strong> only sorts the list in the editor. It is not written to the URDF.</p></li>
+</ul>
+</section>
+<section id="step-3-add-the-box">
+<h3>Step 3: Add the box<a class="headerlink" href="#step-3-add-the-box" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">box</span></code>, make it a <code class="docutils literal notranslate"><span class="pre">cube</span></code> and give it its own color.</p></li>
+<li><p>Put it on top of the table top. Again, choose the parent that makes the box move with the table, and calculate or drag its position.</p></li>
+</ul>
+<p><strong>That’s it, your cell is ready!</strong></p>
+</section>
+</section>
+<section id="use-the-urdf-panel">
+<h2>Use the URDF panel<a class="headerlink" href="#use-the-urdf-panel" title="Link to this heading"></a></h2>
+<section id="live-preview">
+<h3>Live preview<a class="headerlink" href="#live-preview" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The URDF is <strong>updated on every change</strong>: add, move, drag, restyle, undo and redo.</p></li>
+<li><p>The <strong>changed lines are highlighted in yellow</strong>. Removed lines can’t be highlighted, but the status line counts them.</p></li>
+</ul>
+<p><img alt="The live URDF panel" src="../../../_images/11_urdf_panel.png" /></p>
+<p><em>Frame editor: the URDF panel. The yellow line is what the last change touched.</em></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">world</span></code> is not one of your frames, so it is written as an <strong>empty link</strong> at the root.</p></li>
+</ul>
+</section>
+<section id="edit-the-code">
+<h3>Edit the code<a class="headerlink" href="#edit-the-code" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>You can also <strong>type directly into the URDF</strong> and bring your changes back to the frames.</p></li>
+<li><p>For example, make the box taller: find the link <code class="docutils literal notranslate"><span class="pre">box</span></code> and make the third number of its <code class="docutils literal notranslate"><span class="pre">size</span></code> bigger. Then move the <code class="docutils literal notranslate"><span class="pre">xyz</span></code> of its joint up by half of that difference, so that the box does not sink into the table.</p></li>
+<li><p>Click <strong>Apply code to frames</strong>. The frames now follow your code.</p></li>
+<li><p>Click <strong>Rewrite code from frames</strong> to throw your edits away instead.</p></li>
+</ul>
+<p><img alt="Editing the URDF by hand" src="../../../_images/12_apply_code.png" /></p>
+<p><em>Frame editor: the URDF panel with hand-edited code (an example), before it is applied.</em></p>
+<ul class="simple">
+<li><p>Not everything in URDF can be stored in the editor, for example <code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;gazebo&gt;</span></code> tags. Such code is <strong>not applied</strong>, and the status line tells you why.</p></li>
+</ul>
+</section>
+<section id="collision-shapes">
+<h3>Collision shapes<a class="headerlink" href="#collision-shapes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Planners such as MoveIt use <strong>collision shapes</strong> to avoid hitting things.</p></li>
+<li><p>Tick <strong>Add collision shapes</strong> to write every shape a second time as <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code>.</p></li>
+<li><p>This setting is used for the preview and for all exports. It is off every time you start the editor, so check it before you export.</p></li>
+</ul>
+<p><img alt="Collision shapes in the URDF" src="../../../_images/13_collision.png" /></p>
+<p><em>Frame editor: the URDF panel with <strong>Add collision shapes</strong> ticked. Every shape is written a second time as <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code>.</em></p>
+</section>
+</section>
+<section id="change-your-frames-later">
+<h2>Change your frames later<a class="headerlink" href="#change-your-frames-later" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Type in values:</strong> use the <strong>Relative Pose</strong> fields. <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code> and <code class="docutils literal notranslate"><span class="pre">c</span></code> are roll, pitch and yaw. Choose <strong>[rad]</strong> or <strong>[deg]</strong>.</p></li>
+<li><p><strong>Drag in rviz:</strong> needs the optional InteractiveMarkers display. Select the frame in the editor, choose the <strong>Interact</strong> tool in rviz and pull the arrows and rings.</p></li>
+<li><p><strong>Undo and redo</strong> work for all changes: toolbar arrows or <strong>Ctrl+Z</strong>.</p></li>
+<li><p>Copying values from other frames, changing the parent and the Measurement Tool work as in the <a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/rqt_frame_editor_plugin/blob/feature/urdf-preview/README.md">main README</a>.</p></li>
+</ul>
+</section>
+<section id="save-and-export">
+<h2>Save and export<a class="headerlink" href="#save-and-export" title="Link to this heading"></a></h2>
+<section id="save">
+<h3>Save<a class="headerlink" href="#save" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use <strong>Save As</strong> in the toolbar and name your file, for example <code class="docutils literal notranslate"><span class="pre">table.yaml</span></code>. <strong>Open</strong> loads it again.</p></li>
+<li><p>The <strong>YAML is your project file</strong>. Keep it, so that you can continue later.</p></li>
+<li><p>With <strong>Also write .urdf next to the YAML on Save</strong> ticked (and the URDF panel open), you also get <code class="docutils literal notranslate"><span class="pre">table.urdf</span></code>.</p></li>
+<li><p>The file name is used as the robot name.</p></li>
+</ul>
+</section>
+<section id="export-urdf">
+<h3>Export URDF<a class="headerlink" href="#export-urdf" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Click <strong>Export URDF…</strong> to write only the URDF.</p></li>
+</ul>
+</section>
+<section id="export-xacro">
+<h3>Export xacro<a class="headerlink" href="#export-xacro" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Click <strong>Export xacro…</strong> to get a cell which you can <strong>reuse in other robot descriptions</strong>. Type a file name, for example <code class="docutils literal notranslate"><span class="pre">table</span></code>. You get two files next to each other:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">table_macro.xacro</span></code>: the table as a macro with the parameters <code class="docutils literal notranslate"><span class="pre">parent</span></code> and <code class="docutils literal notranslate"><span class="pre">origin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">table.urdf.xacro</span></code>: a small file which uses the macro</p></li>
+</ul>
+</li>
+<li><p>In the macro, <code class="docutils literal notranslate"><span class="pre">world</span></code> is replaced by the link <code class="docutils literal notranslate"><span class="pre">table_base</span></code>, which is attached to your <code class="docutils literal notranslate"><span class="pre">parent</span></code>.</p></li>
+<li><p>This needs <strong>one common root</strong>: all your frames must lead back to the same parent, here <code class="docutils literal notranslate"><span class="pre">world</span></code>.</p></li>
+</ul>
+<section id="use-the-macro-in-your-own-robot-table-is-the-name-of-the-saved-yaml-file">
+<h4>Use the macro in your own robot (<code class="docutils literal notranslate"><span class="pre">table</span></code> is the name of the saved YAML file):<a class="headerlink" href="#use-the-macro-in-your-own-robot-table-is-the-name-of-the-saved-yaml-file" title="Link to this heading"></a></h4>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:include</span><span class="w"> </span><span class="na">filename=</span><span class="s">"table_macro.xacro"</span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;xacro:table</span><span class="w"> </span><span class="na">parent=</span><span class="s">"world"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"1.0 0 0"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/xacro:table&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="both-exports-are-also-available-as-ros-services">
+<h4>Both exports are also available as ros services.<a class="headerlink" href="#both-exports-are-also-available-as-ros-services" title="Link to this heading"></a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ros2</span> <span class="n">service</span> <span class="nb">list</span> <span class="o">|</span> <span class="n">grep</span> <span class="n">frame_editor</span>
+<span class="n">ros2</span> <span class="n">service</span> <span class="n">call</span> <span class="o">/</span><span class="n">frame_editor_</span><span class="o">&lt;</span><span class="nb">id</span><span class="o">&gt;/</span><span class="n">save_urdf</span> <span class="n">frame_editor</span><span class="o">/</span><span class="n">srv</span><span class="o">/</span><span class="n">SaveYaml</span> <span class="s2">"{filename: /tmp/table.urdf}"</span>
+<span class="n">ros2</span> <span class="n">service</span> <span class="n">call</span> <span class="o">/</span><span class="n">frame_editor_</span><span class="o">&lt;</span><span class="nb">id</span><span class="o">&gt;/</span><span class="n">save_xacro</span> <span class="n">frame_editor</span><span class="o">/</span><span class="n">srv</span><span class="o">/</span><span class="n">SaveYaml</span> <span class="s2">"{filename: /tmp/table.urdf.xacro}"</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="check-your-result">
+<h2>Check your result<a class="headerlink" href="#check-your-result" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Close rqt first.</strong> Otherwise the editor and your URDF publish the same frames and rviz flickers.</p></li>
+</ul>
+<section id="view-the-exported-file-use-the-full-path">
+<h3>View the exported file (use the full path).<a class="headerlink" href="#view-the-exported-file-use-the-full-path" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sudo apt install ros-$ROS_DISTRO-urdf-tutorial
+ros2 launch urdf_tutorial display.launch.py model:=/full/path/to/table.urdf
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>This also works with <code class="docutils literal notranslate"><span class="pre">table.urdf.xacro</span></code>.</p></li>
+<li><p>Set the <strong>Fixed Frame</strong> to <code class="docutils literal notranslate"><span class="pre">world</span></code>. Until then, everything looks white.</p></li>
+</ul>
+</section>
+</section>
+<section id="optional-add-a-moving-lid">
+<h2>Optional: add a moving lid<a class="headerlink" href="#optional-add-a-moving-lid" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A <strong>revolute joint</strong> turns between two angles, like a hinge. Here you add a lid to the box.</p></li>
+<li><p>You need two frames: one <strong>on the hinge line</strong>, and the lid itself as its child.</p></li>
+<li><p>Again, you choose the numbers. Check the result in rviz.</p></li>
+</ul>
+<section id="the-two-frames">
+<h3>The two frames:<a class="headerlink" href="#the-two-frames" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lid_hinge</span></code>: a child of <code class="docutils literal notranslate"><span class="pre">box</span></code>, <strong>without a shape</strong> (style <code class="docutils literal notranslate"><span class="pre">none</span></code>). Put it on the <strong>upper edge of the box</strong> where the hinge should be, on the side facing the negative x direction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lid</span></code>: a child of <code class="docutils literal notranslate"><span class="pre">lid_hinge</span></code>, a <strong>flat cube</strong> as big as the top of the box. A frame sits in the center of its shape, so move it away from the hinge by half of its length, and up by half of its thickness.</p></li>
+</ul>
+</section>
+<section id="the-joint">
+<h3>The joint:<a class="headerlink" href="#the-joint" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">lid_hinge</span></code> and set <strong>Joint</strong> (below the Measurement Tool) to <code class="docutils literal notranslate"><span class="pre">revolute</span></code>.</p></li>
+<li><p>Set the <strong>Axis</strong> to <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">-1</span> <span class="pre">0</span></code>. If the lid later opens downwards, change the sign.</p></li>
+<li><p>Set the <strong>Limits</strong> to <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">1.570796</span></code> (90 degrees). Keep <strong>effort</strong> and <strong>speed</strong> as they are.</p></li>
+</ul>
+<p><img alt="The joint settings of lid_hinge" src="../../../_images/14_revolute_joint.png" /></p>
+<p><em>Frame editor: the frames and the joint settings of <code class="docutils literal notranslate"><span class="pre">lid_hinge</span></code> (an example, your numbers will differ).</em></p>
+<ul class="simple">
+<li><p>The joint is always between the <strong>parent</strong> and the selected frame.</p></li>
+<li><p>The editor and its rviz view <strong>always show the angle 0</strong>. To move the lid, export the URDF, close rqt and view the file as described above. Move the <strong>slider</strong> of the <em>joint_state_publisher_gui</em> window.</p></li>
+</ul>
+<p><img alt="The lid at three slider positions" src="../../../_images/15_lid_slider.png" /></p>
+<p><em>RViz and the slider window of the exported URDF, at three slider positions: lid closed (0), half open and fully open (1.571 rad).</em></p>
+</section>
+</section>
+<section id="known-issues">
+<h2>Known issues:<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
+<section id="the-absolute-pose-fields-are-greyed-out">
+<h3>The Absolute Pose fields are greyed out.<a class="headerlink" href="#the-absolute-pose-fields-are-greyed-out" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use the <strong>Measurement Tool</strong> instead. Don’t use the <strong>Reset</strong> buttons below the Absolute Pose.</p></li>
+</ul>
+</section>
+<section id="a-shape-is-missing-in-rviz">
+<h3>A shape is missing in rviz.<a class="headerlink" href="#a-shape-is-missing-in-rviz" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Wait some seconds. Check that you added the <strong>Marker display</strong> (see “Set up rviz”).</p></li>
+</ul>
+</section>
+<section id="you-cannot-grab-the-drag-handles">
+<h3>You cannot grab the drag handles.<a class="headerlink" href="#you-cannot-grab-the-drag-handles" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>This needs the optional InteractiveMarkers display. A shape may also be in front of the handles: disable the Marker display while you drag.</p></li>
+</ul>
+</section>
+<section id="the-editor-fields-are-greyed-out">
+<h3>The editor fields are greyed out.<a class="headerlink" href="#the-editor-fields-are-greyed-out" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Select a frame in the left list first.</p></li>
+</ul>
+<p>For the general features of the frame editor, see the <a class="reference external" href="https://github.com/ROS-Industrial-Session-Common/rqt_frame_editor_plugin/blob/feature/urdf-preview/README.md">main README</a>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="01_urdf_introduction.html" class="btn btn-neutral float-left" title="URDF" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="02_urdf_xacro_exercice_cartesian_robot.html" class="btn btn-neutral float-right" title="URDF-XACRO exercice: build a cartesian robot description" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Fraunhofer IPA.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

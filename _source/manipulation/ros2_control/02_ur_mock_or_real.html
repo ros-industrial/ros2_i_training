@@ -1,0 +1,269 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock or real: a UR arm &mdash; ROS2 workshop  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="MoveIt" href="../moveit/index.html" />
+    <link rel="prev" title="Mock hardware: two FR3 arms" href="01_mock_dual_fr3.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS2 workshop
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">1. Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../basics/index.html">2. ROS 2 Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../navigation/index.html">3. ROS 2 Navigation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">4. ROS 2 Manipulation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../robot_description/index.html">4.1 TF and URDF</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">4.2 ros2_control</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="01_mock_dual_fr3.html">4.2.1 Mock hardware: two FR3 arms</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4.2.2 Mock or real: a UR arm</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../moveit/index.html">4.3 MoveIt</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../control/index.html">5. ROS 2 Control</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS2 workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">ROS 2 Manipulation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">ros2_control</a></li>
+      <li class="breadcrumb-item active">Mock or real: a UR arm</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/_source/manipulation/ros2_control/02_ur_mock_or_real.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mock-or-real-a-ur-arm">
+<h1>Mock or real: a UR arm<a class="headerlink" href="#mock-or-real-a-ur-arm" title="Link to this heading"></a></h1>
+<p>In this exercise, you repeat the steps of <a class="reference internal" href="01_mock_dual_fr3.html"><span class="std std-doc">Mock hardware: two FR3 arms</span></a> with a UR arm: you will start a UR cell, inspect its joint states, plot one joint in PlotJuggler, and send a small joint trajectory from Python. The same steps work with mock hardware or a real UR10. Use separate terminals for bringup, observation, and commands.</p>
+<section id="before-you-start">
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<ul>
+<li><p>Use a ROS 2 Jazzy workspace containing <code class="docutils literal notranslate"><span class="pre">simple_ur_cell_bringup</span></code> and <code class="docutils literal notranslate"><span class="pre">ros2_control_python_capabilities_demo</span></code>.</p></li>
+<li><p>Build the example package once from the workspace root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>ros2_control_python_capabilities_demo
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</li>
+<li><p>In each new terminal, run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">install/setup.bash</span></code> from the root of your workspace before the ROS commands below.</p></li>
+<li><p>For a real robot, use a clear workspace and choose target angles from that robot’s <strong>current</strong> joint positions. Do not copy someone else’s target angles onto your robot.</p></li>
+</ul>
+</section>
+<section id="start-the-cell">
+<h2>1. Start the cell<a class="headerlink" href="#start-the-cell" title="Link to this heading"></a></h2>
+<p>In <strong>terminal A</strong>, start one of these bringups. Start only one at a time.</p>
+<p><strong>Mock hardware</strong> (no robot required):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>simple_ur_cell_bringup<span class="w"> </span>start_cell.launch.py<span class="w"> </span>use_mock_hardware:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p><strong>Real UR10</strong> (replace the example IP with your robot’s IP):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>simple_ur_cell_bringup<span class="w"> </span>start_cell.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>robot_ip:<span class="o">=</span><span class="m">192</span>.168.56.5<span class="w"> </span>ur_type:<span class="o">=</span>ur10
+</pre></div>
+</div>
+<p>The launch file also opens RViz. The image below shows an example cell; its pictured robot may differ from the UR10 used in this exercise.</p>
+<p><img alt="UR cell displayed in RViz" src="../../../_images/simple_ur_cell_bringup.png" /></p>
+<p>On the real robot, start the pendant program containing the <strong>External Control</strong> node. Wait for the driver log message <code class="docutils literal notranslate"><span class="pre">Robot</span> <span class="pre">connected</span> <span class="pre">to</span> <span class="pre">reverse</span> <span class="pre">interface.</span> <span class="pre">Ready</span> <span class="pre">to</span> <span class="pre">receive</span> <span class="pre">control</span> <span class="pre">commands.</span></code> The robot can publish joint states before this motion connection is ready, so seeing the model in RViz is not enough to confirm that commands can move it. See the <a class="reference external" href="https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/jazzy/doc/ur_robot_driver/ur_robot_driver/doc/operation_modes.html">UR driver operation modes</a> for pendant setup.</p>
+</section>
+<section id="inspect-the-controller-and-joint-states">
+<h2>2. Inspect the controller and joint states<a class="headerlink" href="#inspect-the-controller-and-joint-states" title="Link to this heading"></a></h2>
+<p>In <strong>terminal B</strong>, check the controllers and read one joint-state message:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/joint_states
+</pre></div>
+</div>
+<p>Look for <code class="docutils literal notranslate"><span class="pre">scaled_joint_trajectory_controller</span></code> in the <code class="docutils literal notranslate"><span class="pre">active</span></code> state. <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> contains matching <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">position</span></code> arrays: each position belongs to the name at the same index. <strong>Do not assume the message uses the trajectory controller’s joint order.</strong></p>
+<p>For example, one <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> message from the UR10 listed its joints in this order:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Index in <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></th>
+<th class="head"><p>Joint</p></th>
+<th class="head text-right"><p>Example position (rad)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">elbow_joint</span></code></p></td>
+<td class="text-right"><p>−1.5621</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shoulder_lift_joint</span></code></p></td>
+<td class="text-right"><p>−1.4621</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shoulder_pan_joint</span></code></p></td>
+<td class="text-right"><p>+0.2437</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wrist_1_joint</span></code></p></td>
+<td class="text-right"><p>−2.3909</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wrist_2_joint</span></code></p></td>
+<td class="text-right"><p>+0.0920</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wrist_3_joint</span></code></p></td>
+<td class="text-right"><p>−2.2936</p></td>
+</tr>
+</tbody>
+</table>
+<p>The Python trajectory example expects <strong>shoulder pan, shoulder lift, elbow, wrist 1, wrist 2, wrist 3</strong>. Match positions by name when you build a target list. The example numbers above are for illustrating the mapping; read your own robot’s values before commanding it.</p>
+</section>
+<section id="plot-a-joint-position">
+<h2>3. Plot a joint position<a class="headerlink" href="#plot-a-joint-position" title="Link to this heading"></a></h2>
+<p>In <strong>terminal C</strong>, start PlotJuggler:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>plotjuggler<span class="w"> </span>plotjuggler
+</pre></div>
+</div>
+<p>In PlotJuggler, select <strong>ROS2 Topic Subscriber</strong> under <em>Streaming</em>, open its topic selector, choose <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>, and click <strong>Start</strong>. Expand <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> in the <em>Timeseries List</em>, then drag <code class="docutils literal notranslate"><span class="pre">wrist_3_joint</span></code> → <code class="docutils literal notranslate"><span class="pre">position</span></code> onto the plot. You should see its measured angle in radians. A stationary joint will show a nearly flat trace with small measurement noise.</p>
+<p><img alt="PlotJuggler showing the wrist 3 joint-state position" src="../../../_images/plotjuggler_joint_states_window.png" /></p>
+<p>Leave PlotJuggler open for the next step so you can see the change when the robot moves.</p>
+</section>
+<section id="send-a-small-absolute-joint-target">
+<h2>4. Send a small <strong>absolute</strong> joint target<a class="headerlink" href="#send-a-small-absolute-joint-target" title="Link to this heading"></a></h2>
+<p>Read <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> again just before choosing a target. Copy the six current angles into <strong>controller order</strong>: pan, lift, elbow, wrist 1, wrist 2, wrist 3. Change only one value by a small amount. For instance, if wrist 3 is at <code class="docutils literal notranslate"><span class="pre">-2.2936</span></code> rad, a target of <code class="docutils literal notranslate"><span class="pre">-2.3936</span></code> rad requests a <strong>−0.1000 rad</strong> wrist move; the other five target values remain at their current angles.</p>
+<p>In <strong>terminal B</strong>, replace all six capitalized placeholders below with your chosen numeric target angles:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>ros2_control_python_capabilities_demo<span class="w"> </span>safe_send_trajectory<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--positions<span class="w"> </span>PAN<span class="w"> </span>LIFT<span class="w"> </span>ELBOW<span class="w"> </span>WRIST_1<span class="w"> </span>WRIST_2<span class="w"> </span>WRIST_3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--duration<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--positions</span></code> contains <strong>absolute angles in radians</strong>, not relative offsets. The script prints each current angle, target angle, and requested change before sending the goal. It refuses to send if any change exceeds <code class="docutils literal notranslate"><span class="pre">0.25</span></code> rad by default. After the controller returns, it reads fresh joint states and checks that every joint reached its target within <code class="docutils literal notranslate"><span class="pre">0.05</span></code> rad.</p>
+<p>Watch the physical robot and the PlotJuggler trace. Once the command finishes, read the joint states again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/joint_states
+</pre></div>
+</div>
+<p>Find the joint you changed by <strong>name</strong> and compare its final angle with the target. For a closer view of controller tracking, <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">--once</span> <span class="pre">/scaled_joint_trajectory_controller/controller_state</span></code> shows the controller’s reference, measured feedback, and error.</p>
+</section>
+<section id="interpret-the-result">
+<h2>5. Interpret the result<a class="headerlink" href="#interpret-the-result" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>What to check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> message</p></td>
+<td><p>Check that bringup is running and that the robot or mock hardware initialized.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trajectory action server unavailable or controller inactive</p></td>
+<td><p>Check <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span> <span class="pre">list_controllers</span></code>; the scaled controller must be active.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Goal</span> <span class="pre">accepted</span></code>, but the robot does not move</p></td>
+<td><p>Check the <strong>reverse control connection</strong>, not just the pendant’s play indicator. The driver should log <code class="docutils literal notranslate"><span class="pre">Robot</span> <span class="pre">connected</span> <span class="pre">to</span> <span class="pre">reverse</span> <span class="pre">interface</span></code>. In pendant mode, the External Control URCap must point to the ROS PC and the driver’s script sender port (normally <code class="docutils literal notranslate"><span class="pre">50002</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error_code=-4</span></code> / path tolerance violation</p></td>
+<td><p>The measured position fell too far behind the planned path. The controller log identifies the joint and error. Verify the control connection and use a reachable, slower, smaller movement before considering tolerance changes.</p></td>
+</tr>
+<tr class="row-even"><td><p>The controller reports success but <code class="docutils literal notranslate"><span class="pre">safe_send_trajectory</span></code> reports a final position error</p></td>
+<td><p>The controller’s configured goal tolerance can be larger than the requested movement. The script’s final joint-state check caught motion that did not actually finish.</p></td>
+</tr>
+</tbody>
+</table>
+<p>On this cell, the scaled controller’s goal tolerance is <code class="docutils literal notranslate"><span class="pre">0.2</span></code> rad per joint. A requested <code class="docutils literal notranslate"><span class="pre">0.1</span></code> rad move could therefore be reported as successful by the controller even if the arm stayed still. The Python script checks the measured final positions against its stricter <code class="docutils literal notranslate"><span class="pre">0.05</span></code> rad threshold.</p>
+<section id="optional-try-the-gui-controller">
+<h3>Optional: try the GUI controller<a class="headerlink" href="#optional-try-the-gui-controller" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rqt_joint_trajectory_controller</span></code> sends trajectories through the same controller. It is useful for exploring the interface, but it still needs the robot’s External Control connection:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_joint_trajectory_controller<span class="w"> </span>rqt_joint_trajectory_controller
+</pre></div>
+</div>
+<p>The main distinction to remember is that <strong>a ROS goal being accepted means the controller received it; only the measured joint states show what the robot did</strong>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="01_mock_dual_fr3.html" class="btn btn-neutral float-left" title="Mock hardware: two FR3 arms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../moveit/index.html" class="btn btn-neutral float-right" title="MoveIt" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Fraunhofer IPA.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

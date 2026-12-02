@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="MoveIt Architecture" href="../moveit_architecture.html" />
-    <link rel="prev" title="UR Robot cell" href="../ur_robot_cell.html" /> 
+    <link rel="prev" title="Mock or real: a UR arm" href="../ros2_control/02_ur_mock_or_real.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,12 +53,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../navigation/index.html">3. ROS 2 Navigation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">4. ROS 2 Manipulation</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../robot_description/index.html">4.1 TF and URDF</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">4.2 MoveIt</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../moveit_architecture.html">4.2.1 MoveIt Architecture</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../moveit_robot_gripper_setup_assistant.html">4.2.2 Build moveit config of any manipulator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../example_yaskawa_gp50.html">4.2.3 Example: Yaskawa GP50</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../example_agilex_robots.html">4.2.4 Example: AgileX robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../python_move_group_tutorial.html">4.2.5 Python MoveIt Tutorial (MoveItPy)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ros2_control/index.html">4.2 ros2_control</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.3 MoveIt</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../moveit_architecture.html">4.3.1 MoveIt Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../moveit_robot_gripper_setup_assistant.html">4.3.2 Build moveit config of any manipulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example_yaskawa_gp50.html">4.3.3 Example: Yaskawa GP50</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example_agilex_robots.html">4.3.4 Example: AgileX robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python_move_group_tutorial.html">4.3.5 Python MoveIt Tutorial (MoveItPy)</a></li>
 </ul>
 </li>
 </ul>
@@ -95,11 +96,11 @@
 <h1>MoveIt<a class="headerlink" href="#moveit" title="Link to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../moveit_architecture.html">4.2.1 MoveIt Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../moveit_robot_gripper_setup_assistant.html">4.2.2 Build moveit config of any manipulator</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../example_yaskawa_gp50.html">4.2.3 Example: Yaskawa GP50</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../example_agilex_robots.html">4.2.4 Example: AgileX robots</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../python_move_group_tutorial.html">4.2.5 Python MoveIt Tutorial (MoveItPy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../moveit_architecture.html">4.3.1 MoveIt Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../moveit_robot_gripper_setup_assistant.html">4.3.2 Build moveit config of any manipulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_yaskawa_gp50.html">4.3.3 Example: Yaskawa GP50</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_agilex_robots.html">4.3.4 Example: AgileX robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python_move_group_tutorial.html">4.3.5 Python MoveIt Tutorial (MoveItPy)</a></li>
 </ul>
 </div>
 </section>
@@ -108,7 +109,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../ur_robot_cell.html" class="btn btn-neutral float-left" title="UR Robot cell" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../ros2_control/02_ur_mock_or_real.html" class="btn btn-neutral float-left" title="Mock or real: a UR arm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../moveit_architecture.html" class="btn btn-neutral float-right" title="MoveIt Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
