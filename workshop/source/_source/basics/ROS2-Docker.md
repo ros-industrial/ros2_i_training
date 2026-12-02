@@ -107,17 +107,15 @@ find the options of part 2 and 3 (`network_mode`, `ipc`, `user`). Which variable
 Get the image: **pull** it from the GitHub Container Registry, or **build** it yourself.
 
 ```bash
-docker pull ghcr.io/ros-industrial-session-common/realsense_docker:jazzy
-docker compose build
+docker compose pull       # download the image named in compose.yaml (image:)
+docker compose build      # or build it from the Dockerfile: same name
 docker images | grep realsense
 ```
 
-`compose.yaml` uses the name `realsense_docker:jazzy` (`image:`), so `docker compose up` does not use the
-pulled image: it builds its own. To use the pulled one, give it that name:
-
-```bash
-docker tag ghcr.io/ros-industrial-session-common/realsense_docker:jazzy realsense_docker:jazzy
-```
+`compose.yaml` names the image `ghcr.io/ros-industrial-session-common/realsense_docker:jazzy`
+(`image:`) and says how to build it (`build:`). `docker compose up` uses the image with that name if it
+exists, and builds it otherwise. GitHub Actions builds the same image and pushes it on every change of
+the repository.
 
 ## 5. Start a camera with Docker Compose
 

@@ -157,7 +157,7 @@ class: dense
 ```yaml
 services:
   realsense_1:
-    image: realsense_docker:jazzy
+    image: ghcr.io/ros-industrial-session-common/realsense_docker:jazzy
     build: .        # the Dockerfile of this folder
     network_mode: host
     ipc: host
@@ -183,6 +183,7 @@ Shortened from [realsense_docker](https://github.com/ROS-Industrial-Session-Comm
 - `${VAR}` comes from your shell or from a `.env` file next to `compose.yaml`
 
 ```bash
+docker compose pull               # download the image
 docker compose build              # build the image
 docker compose up                 # start all services
 docker compose up realsense_1     # start one service
